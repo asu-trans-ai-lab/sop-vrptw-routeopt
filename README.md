@@ -1,6 +1,7 @@
 # Second-order pricing on VRPTW, from RouteOpt's root
 
 **[Live explainer: see it step by step in your browser](https://asu-trans-ai-lab.github.io/sop-vrptw-routeopt/)**
+&nbsp;·&nbsp; [How it works](#how-it-works)
 &nbsp;·&nbsp; [Check it in ten minutes](#4-quick-check-of-the-sop-side-no-routeopt-needed)
 &nbsp;·&nbsp; [Results](#7-results)
 
@@ -16,6 +17,36 @@ costs; it never solves another LP.
 This study builds on RouteOpt (You and Yang 2026, *INFORMS Journal on Computing*,
 https://doi.org/10.1287/ijoc.2025.1415): SOP starts from RouteOpt's own root LP, and every RouteOpt number comes from
 the code released with that paper.
+
+## How it works
+
+1. **Start from RouteOpt's root LP**: its value L, one price per customer, and the upper bound UB, the cost of the best
+   known plan. The gap is UB - L.
+2. **List every route within the gap.** A route's reduced cost is its cost minus the prices of the customers it serves
+   (and the vehicle price). Any plan costs L plus the reduced costs of its routes plus a slack term that is never
+   negative, so a plan cheaper than UB can only use routes whose reduced cost is at most the gap. List them all.
+3. **Search their combinations once.** A dynamic program over the cumulative service state (the customers served so far
+   and the routes used) adds listed routes that serve no customer twice, drops any state the gap rules out, and finds
+   the cheapest plan that serves every customer exactly once. When it finishes, no cheaper plan exists: the search is
+   the certificate. No tree is grown and no further LP is solved.
+
+The [explainer](https://asu-trans-ai-lab.github.io/sop-vrptw-routeopt/) shows each step on a real instance;
+Section 3 below gives the details.
+
+## Why one square is enough
+
+1. **Linear prices leave a gap.** It is the Lagrangian duality gap of integer programming: linear prices reach at most
+   the convex hull, the LP bound.
+2. **A penalty on the residual closes it.** Feizollahi, Ahmed and Sun (2017, *Mathematical Programming* 161,
+   https://doi.org/10.1007/s10107-016-1012-8) proved that for integer programs an augmented Lagrangian with a norm
+   penalty closes the duality gap once the penalty is large enough. Boland and Eberhard (2015, *Mathematical
+   Programming* 150, https://doi.org/10.1007/s10107-014-0763-3) studied the augmented Lagrangian dual for integer
+   programming.
+3. **The residual is an integer.** A customer is served 0, 1 or 2 times, so its residual r sits on the integer lattice,
+   and when r is not zero, r squared is at least 1. On the lattice the square is a staircase 0, 1, 4, ...: one parabola
+   does the work of many linear supports. With the penalty above the gap UB - L, every plan that misses or repeats a
+   customer is priced above the upper bound; only feasible plans remain. The integer lattice picks the supports for us,
+   and one penalty is enough.
 
 ## What the runs show
 
@@ -37,21 +68,6 @@ Gurobi is replaced by the open-source HiGHS, so its seconds are slower than in t
 measure. (2) "RouteOpt basic" has its cuts switched off; "RouteOpt with cuts" has cuts and route enumeration, without
 learned branching. (3) On wide windows our build of RouteOpt crashed on several instances; that is most likely our
 problem, not RouteOpt's.
-
-## Why one square is enough
-
-1. **Linear prices leave a gap.** It is the Lagrangian duality gap of integer programming: linear prices reach at most
-   the convex hull, the LP bound.
-2. **A penalty on the residual closes it.** Feizollahi, Ahmed and Sun (2017, *Mathematical Programming* 161,
-   https://doi.org/10.1007/s10107-016-1012-8) proved that for integer programs an augmented Lagrangian with a norm
-   penalty closes the duality gap once the penalty is large enough. Boland and Eberhard (2015, *Mathematical
-   Programming* 150, https://doi.org/10.1007/s10107-014-0763-3) studied the augmented Lagrangian dual for integer
-   programming.
-3. **The residual is an integer.** A customer is served 0, 1 or 2 times, so its residual r sits on the integer lattice,
-   and when r is not zero, r squared is at least 1. On the lattice the square is a staircase 0, 1, 4, ...: one parabola
-   does the work of many linear supports. With the penalty above the gap UB - L, every plan that misses or repeats a
-   customer is priced above the upper bound; only feasible plans remain. The integer lattice picks the supports for us,
-   and one penalty is enough.
 
 ## This repository
 

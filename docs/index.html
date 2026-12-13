@@ -27,13 +27,6 @@ h3 { margin: 14px 0 6px; font-size: 15px; font-weight: 650; }
 .lead b { color: var(--rust); }
 .muted { color: var(--text-2); }
 .small { font-size: 13px; }
-.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-.tile { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; background: var(--surface); }
-.tile .k { font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--text-2); }
-.tile .hero { font-size: 30px; font-weight: 650; margin: 4px 0; font-variant-numeric: tabular-nums; }
-.tile .hero .ro { color: var(--blue); } .tile .hero .sop { color: var(--rust); } .tile .hero .arrow { color: var(--text-3); font-weight: 400; }
-.tile p { margin: 4px 0 0; font-size: 14px; }
-.limit .hero { color: var(--text); }
 .cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 ol.points { padding-left: 20px; margin: 6px 0; } ol.points li { margin: 0 0 8px; }
 /* stepper */
@@ -73,7 +66,7 @@ svg text { font-family: inherit; }
 code { font-size: 13px; background: var(--surface-2); padding: 1px 4px; border-radius: 4px; }
 pre { background: var(--surface-2); padding: 10px 12px; border-radius: 6px; overflow: auto; font-size: 13px; }
 input[type=range] { width: 220px; accent-color: var(--rust); }
-@media (max-width: 980px) { .walk, .cols2, .tiles { grid-template-columns: 1fr; } }
+@media (max-width: 980px) { .walk, .cols2 { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -81,13 +74,13 @@ input[type=range] { width: 220px; accent-color: var(--rust); }
   <h1>Second-order pricing on VRPTW, step by step</h1>
   <p>Branch-and-price closes the gap at the root LP by growing a tree. Second-order pricing closes it at the root:
   from RouteOpt's own root LP, list every route that could still be in a cheaper plan, then search their combinations
-  once. Every number on this page comes from the runs in
+  once. The page teaches the method first, on a real instance, then shows the results. Every number on this page comes from the runs in
   <a href="https://github.com/asu-trans-ai-lab/sop-vrptw-routeopt">this repository</a>.</p>
 </header>
 <main>
 
 <section id="minute">
-  <h2>In one minute</h2>
+  <h2>The idea</h2>
   <p class="lead">First-order prices value each customer on its own. <b>Second-order pricing also sees how routes fit together.</b></p>
   <div class="cols2">
     <div>
@@ -115,42 +108,6 @@ input[type=range] { width: 220px; accent-color: var(--rust); }
       </ol>
     </div>
   </div>
-  <h3>What the runs show</h3>
-  <div class="tiles">
-    <div class="tile">
-      <div class="k">25 and 50 customers, no cuts on either side</div>
-      <div class="hero"><span class="ro" data-h="n25.ro_median_nodes"></span> <span class="arrow">&rarr;</span> <span class="sop">0</span>
-        &nbsp;&nbsp;<span class="ro" data-h="n50.ro_median_nodes"></span> <span class="arrow">&rarr;</span> <span class="sop">0</span></div>
-      <p>Median branch-and-bound nodes, RouteOpt basic &rarr; SOP: every proof at the root. Proved:
-      <span data-h="n25.sop_proved"></span> of <span data-h="n25.gap"></span> at 25 customers;
-      <span data-h="n50.sop_proved"></span> of <span data-h="n50.gap"></span> at 50 (RouteOpt basic
-      <span data-h="n50.ro_proved"></span>).</p>
-    </div>
-    <div class="tile">
-      <div class="k">100 customers, tight windows (<span data-h="tight.gap"></span> with a root gap)</div>
-      <div class="hero"><span class="ro" data-h="tight.both_ro_median_nodes"></span> <span class="arrow">&rarr;</span> <span class="sop">0</span></div>
-      <p>The fairest comparison: no cuts on either side, the <span data-h="tight.both"></span> instances both prove.
-      RouteOpt basic proves <span data-h="tight.ro_proved"></span> in 600 s, with
-      <span data-h="tight.ro_nodes_total"></span> nodes in all (median <span data-h="tight.ro_median_nodes"></span>);
-      SOP proves <span data-h="tight.sop_proved"></span>. From RouteOpt's root after its cuts, SOP proves all
-      <span data-h="tight.cut_sop_proved"></span> with 0 nodes. But RouteOpt with cuts also closes all
-      <span data-h="tight.cut_ro_proved"></span> at its root, and after the root it is faster (median 1.4 s against
-      4.8 s): at this layer node counts do not separate the two.</p>
-    </div>
-    <div class="tile limit">
-      <div class="k">100 customers, wide windows: the limit</div>
-      <div class="hero"><span data-h="wide.sop_proved"></span> <span class="arrow">of</span> <span data-h="wide.gap"></span></div>
-      <p>Proved by SOP from RouteOpt's cut root. On <span data-h="wide.list_not_finished"></span> the list of routes
-      within the gap is too long to finish. RouteOpt with cuts goes on to branch on
-      <span data-h="wide.ro_branched"></span>; our build of it crashed on several instances, so its numbers here are not
-      yet a fair reference. The other <span data-h="wide.no_root"></span> had no cut root to start from.</p>
-    </div>
-  </div>
-  <p class="note"><b>How to read the comparison.</b> (1) RouteOpt is the version of its paper with the core algorithm
-  unchanged; only Gurobi is replaced by the open-source HiGHS, so its seconds are slower than in the paper and node
-  counts are the fairer measure. (2) "RouteOpt basic" has its cuts switched off; "RouteOpt with cuts" has cuts and
-  route enumeration, without learned branching. (3) On wide windows our build of RouteOpt crashed on several instances;
-  that is most likely our problem, not RouteOpt's.</p>
 </section>
 
 <section id="walk">
@@ -190,6 +147,28 @@ input[type=range] { width: 220px; accent-color: var(--rust); }
   <h2>Across all instances</h2>
   <p class="muted">Instances with a gap at the root. Hover a dot or a row for the numbers. The full tables are in
   <code>results/</code>.</p>
+  <ol class="points">
+    <li><b>25 and 50 customers, no cuts on either side.</b> Median branch-and-bound nodes: RouteOpt basic
+    <span data-h="n25.ro_median_nodes"></span> and <span data-h="n50.ro_median_nodes"></span>, SOP 0; every SOP proof is at
+    the root. Proved: <span data-h="n25.sop_proved"></span> of <span data-h="n25.gap"></span> at 25 customers,
+    <span data-h="n50.sop_proved"></span> of <span data-h="n50.gap"></span> at 50 (RouteOpt basic <span data-h="n50.ro_proved"></span>).</li>
+    <li><b>100 customers, tight windows (<span data-h="tight.gap"></span> with a root gap).</b> Without cuts, RouteOpt basic
+    proves <span data-h="tight.ro_proved"></span> in 600 s, with <span data-h="tight.ro_nodes_total"></span> nodes in all
+    (median <span data-h="tight.ro_median_nodes"></span>); SOP proves <span data-h="tight.sop_proved"></span>. On the
+    <span data-h="tight.both"></span> both prove, the median is <span data-h="tight.both_ro_median_nodes"></span> nodes
+    against 0. From RouteOpt's root after its cuts, SOP proves all <span data-h="tight.cut_sop_proved"></span> with 0 nodes,
+    but RouteOpt with cuts also closes all <span data-h="tight.cut_ro_proved"></span> at its root and is faster after it
+    (median 1.4 s against 4.8 s).</li>
+    <li><b>100 customers, wide windows: the limit.</b> From RouteOpt's cut root SOP proves <span data-h="wide.sop_proved"></span>
+    of <span data-h="wide.gap"></span>; on <span data-h="wide.list_not_finished"></span> the list of routes within the gap is
+    too long to finish, and <span data-h="wide.no_root"></span> had no cut root. RouteOpt with cuts goes on to branch on
+    <span data-h="wide.ro_branched"></span>.</li>
+  </ol>
+  <p class="note"><b>How to read the comparison.</b> (1) RouteOpt is the version of its paper with the core algorithm
+  unchanged; only Gurobi is replaced by the open-source HiGHS, so its seconds are slower than in the paper and node
+  counts are the fairer measure. (2) "RouteOpt basic" has its cuts switched off; "RouteOpt with cuts" has cuts and
+  route enumeration, without learned branching. (3) On wide windows our build of RouteOpt crashed on several instances;
+  that is most likely our problem, not RouteOpt's.</p>
   <h3>25 and 50 customers, no cuts on either side: branch-and-bound nodes</h3>
   <svg id="dots" viewBox="0 0 1180 250" style="width:100%" role="img" aria-label="Branch-and-bound nodes per instance"></svg>
   <div class="legend"><span><i style="background:var(--blue)"></i>RouteOpt basic, one dot per instance both sides prove</span><span><i style="background:var(--rust)"></i>SOP: 0 nodes on every one</span></div>
