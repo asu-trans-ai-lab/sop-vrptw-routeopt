@@ -1,0 +1,8 @@
+file /tmp/list_25_R208.txt
+ub 328.200000 lp_with_cuts 327.466667 gap 0.733333 customers 25
+routes_read 504 routes_rc_within_gap 504 skipped_artificial 0 skipped_nonelementary 0
+dp_nodes 357 covers_within_gap 1 seconds 0.000248 complete 1 memo 1
+prune 1 memo_cost 0 memo_entries 356 memo_full 0 cut_cap 0 cut_count 0 cut_dead 355 cut_lb 0
+best_true_cost 328.200000 vehicles 1
+  route col 471 cost 328.2000 rc 0.733333 : 12 23 22 15 14 16 17 5 18 8 7 19 11 10 1 20 9 3 24 25 4 21 2 13 6
+dp_wall 0.01

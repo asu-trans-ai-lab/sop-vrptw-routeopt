@@ -1,0 +1,226 @@
+application type: VRPTW
+instance name= RC107
+VRPTW MODE= CAP_MAIN_RESOURCE
+#########################################################################################
+tree size= 0 lb= 0 ub= 1207.8
+#########################################################################################
+idx= 0 value= 0 enu= 0
+-----------------------------------------------------------------------------------------
+ ****** Pricing Level: LIGHT HEUR ****** 
+it= 30  ncol= 1203  ncstr= 101  mt= 0.0   spt= 0.1   lpval= 1046.8    ub= 1207.8   
+it= 60  ncol= 1967  ncstr= 101  mt= 0.1   spt= 0.1   lpval= 851.6     ub= 1207.8   
+it= 61  ncol= 1967  ncstr= 101  mt= 0.0   spt= 0.0   lpval= 851.6     ub= 1207.8   
+ ****** Pricing Level: HEAVY HEUR ****** 
+it= 30  ncol= 2867  ncstr= 101  mt= 0.1   spt= 0.7   lpval= 679.4     ub= 1207.8   
+it= 42  ncol= 2776  ncstr= 101  mt= 0.0   spt= 0.3   lpval= 1186.3    ub= 1207.8   
+ ****** Pricing Level: EXACT ****** 
+it= 7   ncol= 2964  ncstr= 101  mt= 0.1   spt= 1.1   lpval= 1182.6    ub= 1207.8   
+-----------------------------------------------------------------------------------------
+elapsed time= 2.71 s.
+-----------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------
+ ****** Run Arc Elimination ****** 
+arc elimination time= 0.37 s.
+previous= 15.5004% maximum= 15.5004%
+previous= 15.8213% maximum= 15.8213%
+eliminate bucket arcs time= 0.30 s.
+obtain jump arcs time= 0.00 s.
+-----------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------
+elapsed time= 3.40 s.
+-----------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------
+DSSR: 0
+-----------------------------------------------------------------------------------------
+ ****** Pricing Level: LIGHT HEUR ****** 
+it= 3   ncol= 3183  ncstr= 101  mt= 0.1   spt= 0.0   lpval= 1182.5    ub= 1207.8   
+ ****** Pricing Level: HEAVY HEUR ****** 
+it= 12  ncol= 3063  ncstr= 101  mt= 0.1   spt= 0.2   lpval= 1179.2    ub= 1207.8   
+ ****** Pricing Level: EXACT ****** 
+it= 6   ncol= 3105  ncstr= 101  mt= 0.1   spt= 0.3   lpval= 1178.4    ub= 1207.8   
+-----------------------------------------------------------------------------------------
+elapsed time= 4.15 s.
+-----------------------------------------------------------------------------------------
+delete ng-infeasible routes lp val= 1182.97
+-----------------------------------------------------------------------------------------
+DSSR: 1
+-----------------------------------------------------------------------------------------
+ ****** Pricing Level: LIGHT HEUR ****** 
+it= 1   ncol= 3092  ncstr= 101  mt= 0.1   spt= 0.0   lpval= 1183.0    ub= 1207.8   
+ ****** Pricing Level: HEAVY HEUR ****** 
+it= 4   ncol= 3107  ncstr= 101  mt= 0.1   spt= 0.1   lpval= 1182.9    ub= 1207.8   
+ ****** Pricing Level: EXACT ****** 
+it= 3   ncol= 2915  ncstr= 101  mt= 0.1   spt= 0.2   lpval= 1182.9    ub= 1207.8   
+-----------------------------------------------------------------------------------------
+elapsed time= 4.64 s.
+-----------------------------------------------------------------------------------------
+NG Augmentation: 0
+delete ng-infeasible routes lp val= 1183.37
+-----------------------------------------------------------------------------------------
+ ****** Pricing Level: LIGHT HEUR ****** 
+it= 1   ncol= 2928  ncstr= 101  mt= 0.1   spt= 0.0   lpval= 1183.4    ub= 1207.8   
+ ****** Pricing Level: HEAVY HEUR ****** 
+it= 2   ncol= 2934  ncstr= 101  mt= 0.1   spt= 0.0   lpval= 1120.5    ub= 1207.8   
+ ****** Pricing Level: EXACT ****** 
+it= 2   ncol= 2742  ncstr= 101  mt= 0.1   spt= 0.1   lpval= 1183.4    ub= 1207.8   
+-----------------------------------------------------------------------------------------
+elapsed time= 5.07 s.
+-----------------------------------------------------------------------------------------
+NG Augmentation: 1
+[1;36m[REMIND] no small cycles are found! in function findNGMemorySets at /home/claude/ext/routeopt_paper_snapshot/code/RouteOpt/packages/application/cvrp/src/main/src/call_dynamic_ng.cpp:71[0m
+[1;36m[REMIND] arc memory is used due to long route length in function callCutting at /home/claude/ext/routeopt_paper_snapshot/code/RouteOpt/packages/application/cvrp/src/main/src/call_cutting.cpp:402[0m
+ ****** Separate RCCs ****** 
+-----------------------------------------------------------------------------------------
+ ****** Pricing Level: LIGHT HEUR ****** 
+it= 1   ncol= 2956  ncstr= 107  mt= 0.1   spt= 0.0   lpval= 1188.1    ub= 1207.8   
+ ****** Pricing Level: HEAVY HEUR ****** 
+it= 6   ncol= 2977  ncstr= 107  mt= 0.1   spt= 0.1   lpval= 1187.4    ub= 1207.8   
+ ****** Pricing Level: EXACT ****** 
+it= 3   ncol= 2768  ncstr= 107  mt= 0.1   spt= 0.2   lpval= 1187.2    ub= 1207.8   
+-----------------------------------------------------------------------------------------
+elapsed time= 5.66 s.
+-----------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------
+ ****** Run Arc Elimination ****** 
+arc elimination time= 0.14 s.
+previous= 88.022% maximum= 13.6437%
+previous= 88.9009% maximum= 14.0653%
+eliminate bucket arcs time= 0.07 s.
+obtain jump arcs time= 0.00 s.
+-----------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------
+elapsed time= 5.87 s.
+-----------------------------------------------------------------------------------------
+ ****** Separate RCCs ****** 
+-----------------------------------------------------------------------------------------
+ ****** Pricing Level: LIGHT HEUR ****** 
+it= 2   ncol= 3006  ncstr= 111  mt= 0.1   spt= 0.0   lpval= 1116.2    ub= 1207.8   
+ ****** Pricing Level: HEAVY HEUR ****** 
+it= 11  ncol= 2837  ncstr= 111  mt= 0.1   spt= 0.2   lpval= 1189.7    ub= 1207.8   
+ ****** Pricing Level: EXACT ****** 
+it= 4   ncol= 2856  ncstr= 111  mt= 0.1   spt= 0.3   lpval= 1189.5    ub= 1207.8   
+-----------------------------------------------------------------------------------------
+elapsed time= 6.66 s.
+-----------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------
+ ****** Run Arc Elimination ****** 
+arc elimination time= 0.11 s.
+previous= 94.7891% maximum= 12.9328%
+previous= 94.5641% maximum= 13.3007%
+eliminate bucket arcs time= 0.05 s.
+obtain jump arcs time= 0.00 s.
+-----------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------
+elapsed time= 6.83 s.
+-----------------------------------------------------------------------------------------
+ ****** Separate RCCs ****** 
+-----------------------------------------------------------------------------------------
+ ****** Pricing Level: LIGHT HEUR ****** 
+it= 1   ncol= 3080  ncstr= 112  mt= 0.1   spt= 0.0   lpval= 1189.6    ub= 1207.8   
+ ****** Pricing Level: HEAVY HEUR ****** 
+it= 4   ncol= 3081  ncstr= 112  mt= 0.1   spt= 0.0   lpval= 1188.6    ub= 1207.8   
+ ****** Pricing Level: EXACT ****** 
+it= 1   ncol= 2857  ncstr= 112  mt= 0.1   spt= 0.0   lpval= 1189.6    ub= 1207.8   
+-----------------------------------------------------------------------------------------
+elapsed time= 7.22 s.
+-----------------------------------------------------------------------------------------
+[1;36m[REMIND] 2: gap improved= 0.173013 ratio= 0.009518 threshold= 0.040000 in function increaseCondition2 at /home/claude/ext/routeopt_paper_snapshot/code/RouteOpt/packages/application/cvrp/src/main/src/call_cutting.cpp:77[0m
+ ****** Separate RCCs ****** 
+-----------------------------------------------------------------------------------------
+ ****** Pricing Level: LIGHT HEUR ****** 
+it= 1   ncol= 3089  ncstr= 116  mt= 0.1   spt= 0.0   lpval= 1189.7    ub= 1207.8   
+ ****** Pricing Level: HEAVY HEUR ****** 
+it= 5   ncol= 2857  ncstr= 116  mt= 0.1   spt= 0.1   lpval= 1189.7    ub= 1207.8   
+ ****** Pricing Level: EXACT ****** 
+it= 1   ncol= 2857  ncstr= 116  mt= 0.1   spt= 0.1   lpval= 1189.7    ub= 1207.8   
+-----------------------------------------------------------------------------------------
+elapsed time= 7.67 s.
+-----------------------------------------------------------------------------------------
+[1;36m[REMIND] 1: gap improved= 0.068330 threshold= 0.100000 in function increaseCondition1 at /home/claude/ext/routeopt_paper_snapshot/code/RouteOpt/packages/application/cvrp/src/main/src/call_cutting.cpp:61[0m
+[1;36m[REMIND] tail off counter= 3 threshold= 3 in function setIfTailOff at /home/claude/ext/routeopt_paper_snapshot/code/RouteOpt/packages/application/cvrp/src/main/src/call_cutting.cpp:140[0m
+ ****** Separate RCCs ****** 
+ ****** Separate Rank1Cuts ****** 
+-----------------------------------------------------------------------------------------
+ ****** Pricing Level: LIGHT HEUR ****** 
+it= 4   ncol= 3343  ncstr= 212  mt= 0.3   spt= 0.0   lpval= 1199.3    ub= 1207.8   
+ ****** Pricing Level: HEAVY HEUR ****** 
+it= 20  ncol= 3122  ncstr= 212  mt= 0.2   spt= 0.5   lpval= 1198.2    ub= 1207.8   
+ ****** Pricing Level: EXACT ****** 
+it= 6   ncol= 3782  ncstr= 212  mt= 0.2   spt= 0.6   lpval= 1197.1    ub= 1207.8   
+-----------------------------------------------------------------------------------------
+elapsed time= 9.86 s.
+-----------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------
+ ****** Run Arc Elimination ****** 
+arc elimination time= 0.18 s.
+previous= 75.4574% maximum= 9.75874%
+previous= 74.2522% maximum= 9.87607%
+eliminate bucket arcs time= 0.08 s.
+obtain jump arcs time= 0.00 s.
+-----------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------
+elapsed time= 10.13 s.
+-----------------------------------------------------------------------------------------
+ ****** Separate RCCs ****** 
+ ****** Separate Rank1Cuts ****** 
+-----------------------------------------------------------------------------------------
+ ****** Pricing Level: LIGHT HEUR ****** 
+it= 2   ncol= 4225  ncstr= 215  mt= 0.3   spt= 0.0   lpval= 1097.5    ub= 1207.8   
+ ****** Pricing Level: HEAVY HEUR ****** 
+it= 16  ncol= 3944  ncstr= 215  mt= 0.3   spt= 0.3   lpval= 1203.0    ub= 1207.8   
+ ****** Pricing Level: EXACT ****** 
+it= 4   ncol= 4040  ncstr= 215  mt= 0.3   spt= 0.6   lpval= 1202.2    ub= 1207.8   
+-----------------------------------------------------------------------------------------
+elapsed time= 12.23 s.
+-----------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------
+ ****** Run Arc Elimination ****** 
+arc elimination time= 0.12 s.
+previous= 69.7201% maximum= 6.80381%
+previous= 69.7494% maximum= 6.8885%
+eliminate bucket arcs time= 0.08 s.
+obtain jump arcs time= 0.00 s.
+-----------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------
+elapsed time= 12.44 s.
+-----------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------
+ ****** Try Enumeration ****** 
+#labels= 6664 #routes= 319
+labeling 1 time= 0.02 s.
+#labels= 8740 #routes= 319
+labeling 2 time= 0.03 s.
+concatenate time= 0.01 s.
+#routes= 6571
+average gap of successful enumeration= 0.00455714
+next try value > 1201.61
+-----------------------------------------------------------------------------------------
+elapsed time= 12.52 s.
+-----------------------------------------------------------------------------------------
+ ****** Process Enumeration Matrix ****** 
+delete non-ele routes lp val= 1202.32
+after delete 0 res-cap infeasible columns, lp val= 1202.32
+recover rank1c lp val= 1220.36
+recover rcc lp val= 1220.55
+obtain rcc coefficient time= 0.00 s.
+obtain r1c coefficient time= 0.00 s.
+obtain matrix from triplets time= 0.00 s.
+delete columns by branch time= 0.00 s.
+regenerate enumeration matrix time= 0.00 s.
+-----------------------------------------------------------------------------------------
+elapsed time= 12.78 s.
+-----------------------------------------------------------------------------------------
+it= 8   ncol= 3064  ncstr= 203  mt= 0.1   spt= 0.0   lpval= 1207.8    ub= 1207.8   
+-----------------------------------------------------------------------------------------
+elapsed time= 12.89 s.
+-----------------------------------------------------------------------------------------
+#########################################################################################
+[32m<Instance: RC107>
+<Solution>
+<UB= 1207.8>
+<LB= 1207.8>
+<Elapsed Time= 12.9>
+<Nodes Explored= 1>
+<Global Gap= 0%>[0m
+#########################################################################################
+CUTROOT_END done WALL 13.16

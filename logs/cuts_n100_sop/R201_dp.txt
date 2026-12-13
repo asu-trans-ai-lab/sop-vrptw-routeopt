@@ -1,0 +1,15 @@
+file /tmp/cut100_R201.txt
+ub 1143.200000 lp_with_cuts 1141.627273 gap 1.572727 customers 100
+routes_read 12494 routes_rc_within_gap 12494 skipped_artificial 0 skipped_nonelementary 0
+dp_nodes 88967 covers_within_gap 1 seconds 0.175287 complete 1 memo 1
+prune 1 memo_cost 1 memo_entries 84596 memo_full 0 cut_cap 0 cut_count 0 cut_dead 86280 cut_lb 0
+best_true_cost 1143.200000 vehicles 8
+  route col 689 cost 129.2000 rc 0.000000 : 52 69 30 90 10 20 66 32 70 1
+  route col 1825 cost 152.5000 rc 0.250000 : 42 15 2 73 21 40 87 57 43 37 97 96 13 58
+  route col 5864 cost 121.8000 rc 1.022727 : 95 59 92 98 14 38 44 16 61 86 85 99 94 6 53
+  route col 367 cost 181.5000 rc 0.000000 : 27 31 63 64 11 19 62 88 7 18 8 84 17 91 100 93 60 89
+  route col 750 cost 135.6000 rc 0.000000 : 5 83 45 82 47 36 49 46 48
+  route col 740 cost 162.2000 rc 0.000000 : 72 39 67 23 75 22 41 56 74 4 55 25 24 80
+  route col 1910 cost 98.8000 rc 0.300000 : 28 12 29 76 50 3 54 26
+  route col 268 cost 161.6000 rc 0.000000 : 33 65 71 9 51 81 79 78 34 35 68 77
+dp_wall 0.199

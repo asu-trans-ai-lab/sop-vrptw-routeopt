@@ -1,0 +1,8 @@
+file R208_ng12.txt
+ub 487.700000 lp_with_cuts 484.347532 gap 3.352468 customers 50
+routes_read 266359 routes_rc_within_gap 266359 skipped_artificial 0 skipped_nonelementary 0
+dp_nodes 95090 covers_within_gap 1 seconds 0.364574 complete 1 memo 1
+prune 1 memo_cost 1 memo_entries 95089 memo_full 0 cut_cap 0 cut_count 0 cut_dead 95087 cut_lb 0
+best_true_cost 487.700000 vehicles 2
+  route col 266357 cost 299.9000 rc 3.352468 : 27 30 20 32 10 11 19 49 36 47 48 46 8 45 17 5 18 7 31 1 50 3 33 9 35 34 29 24 12 26 28
+  route col 45 cost 187.8000 rc 0.000000 : 6 37 16 44 38 14 42 43 15 41 22 23 39 25 4 21 40 2 13

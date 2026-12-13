@@ -1,0 +1,11 @@
+file /tmp/list_50_R210.txt
+ub 645.600000 lp_with_cuts 635.959434 gap 9.640566 customers 50
+routes_read 340210 routes_rc_within_gap 340210 skipped_artificial 0 skipped_nonelementary 0
+dp_nodes 496628 covers_within_gap 1 seconds 6.213181 complete 1 memo 1
+prune 1 memo_cost 0 memo_entries 444495 memo_full 0 cut_cap 0 cut_count 0 cut_dead 458370 cut_lb 0
+best_true_cost 645.600000 vehicles 4
+  route col 16138 cost 180.4000 rc 4.219811 : 28 12 29 34 33 3 50 1 30 20 9 35 32 10 31
+  route col 9449 cost 182.8000 rc 3.475472 : 42 15 23 39 22 41 2 40 21 4 25 24 26
+  route col 2481 cost 156.2000 rc 1.945283 : 27 7 11 19 48 47 36 49 46 8 17 5 13
+  route col 124 cost 126.2000 rc 0.000000 : 18 45 16 44 38 14 43 37 6
+dp_wall 6.85

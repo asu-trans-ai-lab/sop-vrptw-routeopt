@@ -1,0 +1,8 @@
+file /tmp/cut25_R204.txt
+ub 355.000000 lp_with_cuts 352.675000 gap 2.325000 customers 25
+routes_read 19227 routes_rc_within_gap 19227 skipped_artificial 0 skipped_nonelementary 0
+dp_nodes 15049 covers_within_gap 7 seconds 0.201802 complete 1 memo 1
+prune 1 memo_cost 1 memo_entries 14799 memo_full 0 cut_cap 0 cut_count 0 cut_dead 14847 cut_lb 0
+best_true_cost 355.000000 vehicles 2
+  route col 9841 cost 114.9000 rc 0.000000 : 18 7 19 11 10 20 9 1
+  route col 19146 cost 240.1000 rc 2.325000 : 2 22 23 15 14 16 17 8 5 6 13 21 4 25 24 3 12

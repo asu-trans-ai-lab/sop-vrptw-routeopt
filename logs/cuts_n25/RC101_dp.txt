@@ -1,0 +1,12 @@
+file /tmp/cut25_RC101.txt
+ub 461.100000 lp_with_cuts 460.200000 gap 0.900000 customers 25
+routes_read 101 routes_rc_within_gap 101 skipped_artificial 0 skipped_nonelementary 0
+dp_nodes 40 covers_within_gap 4 seconds 0.000049 complete 1 memo 1
+prune 1 memo_cost 1 memo_entries 35 memo_full 0 cut_cap 0 cut_count 0 cut_dead 22 cut_lb 0
+best_true_cost 594.600000 vehicles 6
+  route col 46 cost 115.4000 rc 0.000000 : 2 5 7 6 8 3 1 4
+  route col 95 cost 95.2000 rc 0.100000 : 21 23 25
+  route col 86 cost 90.4000 rc 0.000000 : 19 18 20
+  route col 25 cost 111.1000 rc 0.000000 : 11 22 24
+  route col 66 cost 86.1000 rc 0.000000 : 12 15 9 10
+  route col 81 cost 96.4000 rc 0.000000 : 14 16 17 13

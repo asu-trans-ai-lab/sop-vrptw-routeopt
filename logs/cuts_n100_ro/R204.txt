@@ -1,0 +1,97 @@
+application type: VRPTW
+instance name= R204
+VRPTW MODE= CAP_MAIN_RESOURCE
+#########################################################################################
+tree size= 0 lb= 0 ub= 731.3
+#########################################################################################
+idx= 0 value= 0 enu= 0
+-----------------------------------------------------------------------------------------
+ ****** Pricing Level: LIGHT HEUR ****** 
+it= 30  ncol= 1203  ncstr= 101  mt= 0.0   spt= 0.1   lpval= 1603.3    ub= 731.3    
+it= 60  ncol= 2103  ncstr= 101  mt= 0.2   spt= 0.1   lpval= 1142.4    ub= 731.3    
+it= 90  ncol= 3003  ncstr= 101  mt= 0.3   spt= 0.2   lpval= 982.8     ub= 731.3    
+it= 120 ncol= 3903  ncstr= 101  mt= 0.4   spt= 0.2   lpval= 864.1     ub= 731.3    
+it= 150 ncol= 4803  ncstr= 101  mt= 0.6   spt= 0.1   lpval= 829.6     ub= 731.3    
+it= 180 ncol= 5703  ncstr= 101  mt= 0.7   spt= 0.1   lpval= 781.6     ub= 731.3    
+it= 210 ncol= 6603  ncstr= 101  mt= 0.6   spt= 0.1   lpval= 757.0     ub= 731.3    
+it= 238 ncol= 7363  ncstr= 101  mt= 0.5   spt= 0.1   lpval= 749.2     ub= 731.3    
+ ****** Pricing Level: HEAVY HEUR ****** 
+it= 30  ncol= 8263  ncstr= 101  mt= 1.3   spt= 7.0   lpval= 718.8     ub= 731.3    
+it= 60  ncol= 8991  ncstr= 101  mt= 0.9   spt= 3.9   lpval= 719.4     ub= 731.3    
+it= 79  ncol= 9003  ncstr= 101  mt= 0.3   spt= 2.6   lpval= 719.6     ub= 731.3    
+ ****** Pricing Level: EXACT ****** 
+[1;35m[WARNING] allocate more memory in function runLabeling at /home/claude/ext/routeopt_paper_snapshot/code/RouteOpt/packages/application/cvrp/src/pricing/include/run_labeling.hpp:120[0m
+[1;35m[WARNING] allocate more memory in function runLabeling at /home/claude/ext/routeopt_paper_snapshot/code/RouteOpt/packages/application/cvrp/src/pricing/include/run_labeling.hpp:120[0m
+it= 18  ncol= 8983  ncstr= 101  mt= 1.6   spt= 245.2 lpval= 716.9     ub= 731.3    
+-----------------------------------------------------------------------------------------
+elapsed time= 267.95 s.
+-----------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------
+ ****** Run Arc Elimination ****** 
+arc elimination time= 32.65 s.
+previous= 25.0901% maximum= 25.0901%
+previous= 25.1694% maximum= 25.1694%
+eliminate bucket arcs time= 30.87 s.
+obtain jump arcs time= 0.00 s.
+-----------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------
+elapsed time= 331.50 s.
+-----------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------
+DSSR: 0
+-----------------------------------------------------------------------------------------
+ ****** Pricing Level: LIGHT HEUR ****** 
+it= 9   ncol= 9447  ncstr= 101  mt= 2.6   spt= 0.1   lpval= 714.5     ub= 731.3    
+ ****** Pricing Level: HEAVY HEUR ****** 
+it= 30  ncol= 7042  ncstr= 101  mt= 2.5   spt= 3.8   lpval= 700.9     ub= 731.3    
+it= 60  ncol= 7495  ncstr= 101  mt= 0.8   spt= 2.7   lpval= 703.3     ub= 731.3    
+it= 65  ncol= 7355  ncstr= 101  mt= 0.0   spt= 0.6   lpval= 703.3     ub= 731.3    
+ ****** Pricing Level: EXACT ****** 
+it= 25  ncol= 7315  ncstr= 101  mt= 2.3   spt= 50.7  lpval= 697.3     ub= 731.3    
+-----------------------------------------------------------------------------------------
+elapsed time= 398.93 s.
+-----------------------------------------------------------------------------------------
+delete ng-infeasible routes lp val= 1e+06
+-----------------------------------------------------------------------------------------
+DSSR: 1
+-----------------------------------------------------------------------------------------
+ ****** Pricing Level: LIGHT HEUR ****** 
+it= 30  ncol= 1240  ncstr= 101  mt= 0.1   spt= 0.1   lpval= 1014.6    ub= 731.3    
+it= 60  ncol= 2140  ncstr= 101  mt= 0.2   spt= 0.1   lpval= 860.6     ub= 731.3    
+it= 90  ncol= 3040  ncstr= 101  mt= 0.3   spt= 0.1   lpval= 793.7     ub= 731.3    
+it= 120 ncol= 3940  ncstr= 101  mt= 0.3   spt= 0.1   lpval= 770.0     ub= 731.3    
+it= 150 ncol= 4840  ncstr= 101  mt= 0.3   spt= 0.1   lpval= 757.3     ub= 731.3    
+it= 169 ncol= 5352  ncstr= 101  mt= 0.2   spt= 0.0   lpval= 755.0     ub= 731.3    
+ ****** Pricing Level: HEAVY HEUR ****** 
+it= 30  ncol= 6252  ncstr= 101  mt= 0.9   spt= 4.5   lpval= 723.2     ub= 731.3    
+it= 60  ncol= 7135  ncstr= 101  mt= 0.5   spt= 2.4   lpval= 717.3     ub= 731.3    
+it= 90  ncol= 7821  ncstr= 101  mt= 0.7   spt= 2.6   lpval= 719.1     ub= 731.3    
+it= 101 ncol= 7718  ncstr= 101  mt= 0.2   spt= 0.7   lpval= 719.4     ub= 731.3    
+ ****** Pricing Level: EXACT ****** 
+it= 27  ncol= 8791  ncstr= 101  mt= 1.5   spt= 85.8  lpval= 718.0     ub= 731.3    
+-----------------------------------------------------------------------------------------
+elapsed time= 501.02 s.
+-----------------------------------------------------------------------------------------
+NG Augmentation: 0
+delete ng-infeasible routes lp val= 1e+06
+-----------------------------------------------------------------------------------------
+ ****** Pricing Level: LIGHT HEUR ****** 
+it= 30  ncol= 2701  ncstr= 101  mt= 0.4   spt= 0.1   lpval= 733.6     ub= 731.3    
+it= 37  ncol= 2826  ncstr= 101  mt= 0.0   spt= 0.0   lpval= 733.3     ub= 731.3    
+ ****** Pricing Level: HEAVY HEUR ****** 
+it= 30  ncol= 3620  ncstr= 101  mt= 0.5   spt= 3.3   lpval= 724.3     ub= 731.3    
+it= 58  ncol= 3756  ncstr= 101  mt= 0.1   spt= 1.9   lpval= 724.4     ub= 731.3    
+ ****** Pricing Level: EXACT ****** 
+it= 19  ncol= 9087  ncstr= 101  mt= 1.2   spt= 94.7  lpval= 721.8     ub= 731.3    
+-----------------------------------------------------------------------------------------
+elapsed time= 603.59 s.
+-----------------------------------------------------------------------------------------
+[1;36m[REMIND] arc memory is used due to long route length in function callCutting at /home/claude/ext/routeopt_paper_snapshot/code/RouteOpt/packages/application/cvrp/src/main/src/call_cutting.cpp:402[0m
+ ****** Separate Rank1Cuts ****** 
+-----------------------------------------------------------------------------------------
+ ****** Pricing Level: LIGHT HEUR ****** 
+it= 14  ncol= 7117  ncstr= 505  mt= 11.8  spt= 0.1   lpval= 662.0     ub= 731.3    
+ ****** Pricing Level: HEAVY HEUR ****** 
+[1;35m[WARNING] allocate more memory in function runLabeling at /home/claude/ext/routeopt_paper_snapshot/code/RouteOpt/packages/application/cvrp/src/pricing/include/run_labeling.hpp:120[0m
+[91m[FATAL ERROR] Lack of memory even for heuristic labeling in function generateColumnsByHeuristic at /home/claude/ext/routeopt_paper_snapshot/code/RouteOpt/packages/application/cvrp/src/pricing/include/heuristic_labeling.hpp:32[0m
+CUTROOT_END done WALL 680.34

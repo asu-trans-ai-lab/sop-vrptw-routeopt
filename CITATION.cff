@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this package or its results, please cite it, and RouteOpt (You and Yang 2026) on which it builds."
+title: "Second-order pricing on VRPTW, from RouteOpt's root: code, data and runs"
+date-released: 2026-12-13
+authors:
+  - name: "The authors"
+type: software
+license: GPL-3.0
+repository-code: "https://github.com/asu-trans-ai-lab/sop-vrptw-routeopt"
+url: "https://asu-trans-ai-lab.github.io/sop-vrptw-routeopt/"
+keywords:
+  - vehicle routing
+  - VRPTW
+  - branch-and-price
+  - augmented Lagrangian
+  - dynamic programming
+references:
+  - type: article
+    title: "RouteOpt: An Open-Source Modular Exact Solver for Vehicle Routing Problems"
+    authors:
+      - family-names: "You"
+        given-names: "Zhengzhong"
+      - family-names: "Yang"
+        given-names: "Yu"
+    journal: "INFORMS Journal on Computing"
+    year: 2026
+    doi: "10.1287/ijoc.2025.1415"

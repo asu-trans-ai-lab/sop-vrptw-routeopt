@@ -1,0 +1,29 @@
+application type: VRPTW
+instance name= R102
+VRPTW MODE= CAP_MAIN_RESOURCE
+#########################################################################################
+tree size= 0 lb= 0 ub= 1466.6
+#########################################################################################
+idx= 0 value= 0 enu= 0
+-----------------------------------------------------------------------------------------
+ ****** Pricing Level: LIGHT HEUR ****** 
+it= 30  ncol= 1203  ncstr= 101  mt= 0.0   spt= 0.0   lpval= 1247.9    ub= 1466.6   
+it= 53  ncol= 1778  ncstr= 101  mt= 0.0   spt= 0.0   lpval= 1155.3    ub= 1466.6   
+ ****** Pricing Level: HEAVY HEUR ****** 
+it= 26  ncol= 1881  ncstr= 101  mt= 0.0   spt= 0.2   lpval= 1466.9    ub= 1466.6   
+ ****** Pricing Level: EXACT ****** 
+it= 9   ncol= 1965  ncstr= 101  mt= 0.0   spt= 0.1   lpval= 1466.6    ub= 1466.6   
+-----------------------------------------------------------------------------------------
+elapsed time= 0.69 s.
+-----------------------------------------------------------------------------------------
+[1;36m[REMIND] arc memory is used due to long route length in function callCutting at /home/claude/ext/routeopt_paper_snapshot/code/RouteOpt/packages/application/cvrp/src/main/src/call_cutting.cpp:402[0m
+#########################################################################################
+[32m<Instance: R102>
+<Solution>
+<UB= 1466.6>
+<LB= 1466.6>
+<Elapsed Time= 0.7>
+<Nodes Explored= 1>
+<Global Gap= 0%>[0m
+#########################################################################################
+RUN_EXIT 0 RUN_WALL 0.71

@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second-order pricing on VRPTW, step by step</title>
+<style>
+:root {
+  color-scheme: light;
+  --surface: #ffffff; --surface-2: #f6f7f9; --line: #dcdfe4; --grid: #eceef1;
+  --text: #191919; --text-2: #5c6370; --text-3: #8a909a;
+  --blue: #1f4e9c; --blue-soft: #e8eef8; --rust: #c0571b; --rust-soft: #fbeee6;
+  --ok: #1d7a3a; --warn: #9a6700;
+  --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --s5: #ee7fac; --s6: #008a17; --s7: #6a4ce2; --s8: #ec4647;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--text); background: var(--surface-2); }
+a { color: var(--blue); }
+header { background: var(--surface); border-bottom: 1px solid var(--line); padding: 18px 28px 14px; }
+header h1 { margin: 0; font-size: 22px; font-weight: 650; }
+header p { margin: 4px 0 0; color: var(--text-2); max-width: 980px; }
+main { max-width: 1240px; margin: 0 auto; padding: 18px 20px 60px; }
+section { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px 24px; margin: 0 0 18px; }
+h2 { margin: 0 0 6px; font-size: 18px; font-weight: 650; }
+h3 { margin: 14px 0 6px; font-size: 15px; font-weight: 650; }
+.lead { font-size: 17px; margin: 6px 0 14px; }
+.lead b { color: var(--rust); }
+.muted { color: var(--text-2); }
+.small { font-size: 13px; }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.tile { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; background: var(--surface); }
+.tile .k { font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--text-2); }
+.tile .hero { font-size: 30px; font-weight: 650; margin: 4px 0; font-variant-numeric: tabular-nums; }
+.tile .hero .ro { color: var(--blue); } .tile .hero .sop { color: var(--rust); } .tile .hero .arrow { color: var(--text-3); font-weight: 400; }
+.tile p { margin: 4px 0 0; font-size: 14px; }
+.limit .hero { color: var(--text); }
+.cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+ol.points { padding-left: 20px; margin: 6px 0; } ol.points li { margin: 0 0 8px; }
+/* stepper */
+.stepbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 10px 0 14px; }
+.stepbar button { border: 1px solid var(--line); background: var(--surface); border-radius: 18px; padding: 6px 12px; font: inherit; font-size: 14px; cursor: pointer; color: var(--text-2); }
+.stepbar button.on { background: var(--rust); border-color: var(--rust); color: #fff; }
+.stepbar .sep { color: var(--text-3); }
+.walk { display: grid; grid-template-columns: 540px 1fr; gap: 22px; align-items: start; }
+#map { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.panel h3:first-child { margin-top: 0; }
+.ctl { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+.ctl button, .ctl select { font: inherit; font-size: 14px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); cursor: pointer; }
+.ctl button.primary { background: var(--rust); color: #fff; border-color: var(--rust); }
+.kv { display: grid; grid-template-columns: max-content 1fr; gap: 2px 14px; font-variant-numeric: tabular-nums; margin: 8px 0; }
+.kv div:nth-child(odd) { color: var(--text-2); }
+.formula { font-family: "Cambria Math", "STIX Two Math", Georgia, serif; font-size: 16px; background: var(--surface-2); border-radius: 6px; padding: 8px 12px; margin: 8px 0; }
+.event { border-left: 4px solid var(--rust); background: var(--rust-soft); padding: 8px 12px; border-radius: 0 6px 6px 0; margin: 8px 0; min-height: 64px; }
+.event.memo, .event.dead, .event.lb { border-color: var(--text-3); background: var(--surface-2); }
+.event.cover { border-color: var(--ok); background: #e9f5ec; }
+.bar { height: 10px; background: var(--grid); border-radius: 5px; position: relative; overflow: hidden; }
+.bar > span { position: absolute; left: 0; top: 0; bottom: 0; background: var(--rust); border-radius: 5px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 4px 8px; border-bottom: 1px solid var(--grid); }
+th { color: var(--text-2); font-weight: 600; position: sticky; top: 0; background: var(--surface); }
+tr.pick { background: var(--rust-soft); }
+tbody tr { cursor: default; }
+.scroll { max-height: 260px; overflow: auto; border: 1px solid var(--grid); border-radius: 6px; }
+.chip { display: inline-block; padding: 0 7px; border-radius: 9px; font-size: 12px; border: 1px solid var(--line); white-space: nowrap; }
+.chip.yes { border-color: var(--ok); color: var(--ok); }
+.chip.no { color: var(--text-2); }
+.chip.zero { border-color: var(--rust); color: var(--rust); font-weight: 600; }
+#tip { position: fixed; pointer-events: none; background: #191919; color: #fff; font-size: 12px; padding: 6px 8px; border-radius: 5px; display: none; z-index: 10; max-width: 280px; line-height: 1.4; }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; color: var(--text-2); margin: 4px 0; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+svg text { font-family: inherit; }
+.note { font-size: 13px; color: var(--text-2); border-top: 1px solid var(--grid); margin-top: 12px; padding-top: 8px; }
+code { font-size: 13px; background: var(--surface-2); padding: 1px 4px; border-radius: 4px; }
+pre { background: var(--surface-2); padding: 10px 12px; border-radius: 6px; overflow: auto; font-size: 13px; }
+input[type=range] { width: 220px; accent-color: var(--rust); }
+@media (max-width: 980px) { .walk, .cols2, .tiles { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Second-order pricing on VRPTW, step by step</h1>
+  <p>Branch-and-price closes the gap at the root LP by growing a tree. Second-order pricing closes it at the root:
+  from RouteOpt's own root LP, list every route that could still be in a cheaper plan, then search their combinations
+  once. Every number on this page comes from the runs in
+  <a href="https://github.com/asu-trans-ai-lab/sop-vrptw-routeopt">this repository</a>.</p>
+</header>
+<main>
+
+<section id="minute">
+  <h2>In one minute</h2>
+  <p class="lead">First-order prices value each customer on its own. <b>Second-order pricing also sees how routes fit together.</b></p>
+  <div class="cols2">
+    <div>
+      <p>LP prices are added up customer by customer. They cannot see two routes competing for the same customer, or a
+      customer that no route serves. So the root bound has a gap, and branch-and-bound closes it node by node, often
+      with a tree of tens or hundreds of nodes.</p>
+      <p>We keep the same prices and add a squared penalty: serving a customer twice, or not at all, is charged. Within
+      the gap, a dynamic program then checks every combination of routes. When it finishes, it is a certificate that no
+      cheaper plan exists. No tree is grown: the gap is closed at the root. The step only adds reduced costs; it never
+      solves another LP.</p>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Why one square is enough</h3>
+      <ol class="points">
+        <li><b>Linear prices leave a gap.</b> It is the Lagrangian duality gap of integer programming: linear prices
+        reach at most the convex hull, the LP bound.</li>
+        <li><b>A penalty on the residual closes it.</b> Feizollahi, Ahmed and Sun (2017) proved that for integer
+        programs an augmented Lagrangian with a norm penalty closes the duality gap once the penalty is large enough;
+        Boland and Eberhard (2015) studied the augmented Lagrangian dual for integer programming.</li>
+        <li><b>The residual is an integer.</b> A customer is served 0, 1 or 2 times, so its residual sits on the integer
+        lattice, and when it is not zero its square is at least 1. On the lattice the square is a staircase 0, 1, 4, ...:
+        one parabola does the work of many linear supports. With the penalty above the gap, every plan that misses or
+        repeats a customer is priced above the upper bound; only feasible plans remain.
+        <a href="#square">See it below.</a></li>
+      </ol>
+    </div>
+  </div>
+  <h3>What the runs show</h3>
+  <div class="tiles">
+    <div class="tile">
+      <div class="k">25 and 50 customers, no cuts on either side</div>
+      <div class="hero"><span class="ro" data-h="n25.ro_median_nodes"></span> <span class="arrow">&rarr;</span> <span class="sop">0</span>
+        &nbsp;&nbsp;<span class="ro" data-h="n50.ro_median_nodes"></span> <span class="arrow">&rarr;</span> <span class="sop">0</span></div>
+      <p>Median branch-and-bound nodes, RouteOpt basic &rarr; SOP: every proof at the root. Proved:
+      <span data-h="n25.sop_proved"></span> of <span data-h="n25.gap"></span> at 25 customers;
+      <span data-h="n50.sop_proved"></span> of <span data-h="n50.gap"></span> at 50 (RouteOpt basic
+      <span data-h="n50.ro_proved"></span>).</p>
+    </div>
+    <div class="tile">
+      <div class="k">100 customers, tight windows (<span data-h="tight.gap"></span> with a root gap)</div>
+      <div class="hero"><span class="ro" data-h="tight.both_ro_median_nodes"></span> <span class="arrow">&rarr;</span> <span class="sop">0</span></div>
+      <p>The fairest comparison: no cuts on either side, the <span data-h="tight.both"></span> instances both prove.
+      RouteOpt basic proves <span data-h="tight.ro_proved"></span> in 600 s, with
+      <span data-h="tight.ro_nodes_total"></span> nodes in all (median <span data-h="tight.ro_median_nodes"></span>);
+      SOP proves <span data-h="tight.sop_proved"></span>. From RouteOpt's root after its cuts, SOP proves all
+      <span data-h="tight.cut_sop_proved"></span> with 0 nodes. But RouteOpt with cuts also closes all
+      <span data-h="tight.cut_ro_proved"></span> at its root, and after the root it is faster (median 1.4 s against
+      4.8 s): at this layer node counts do not separate the two.</p>
+    </div>
+    <div class="tile limit">
+      <div class="k">100 customers, wide windows: the limit</div>
+      <div class="hero"><span data-h="wide.sop_proved"></span> <span class="arrow">of</span> <span data-h="wide.gap"></span></div>
+      <p>Proved by SOP from RouteOpt's cut root. On <span data-h="wide.list_not_finished"></span> the list of routes
+      within the gap is too long to finish. RouteOpt with cuts goes on to branch on
+      <span data-h="wide.ro_branched"></span>; our build of it crashed on several instances, so its numbers here are not
+      yet a fair reference. The other <span data-h="wide.no_root"></span> had no cut root to start from.</p>
+    </div>
+  </div>
+  <p class="note"><b>How to read the comparison.</b> (1) RouteOpt is the version of its paper with the core algorithm
+  unchanged; only Gurobi is replaced by the open-source HiGHS, so its seconds are slower than in the paper and node
+  counts are the fairer measure. (2) "RouteOpt basic" has its cuts switched off; "RouteOpt with cuts" has cuts and
+  route enumeration, without learned branching. (3) On wide windows our build of RouteOpt crashed on several instances;
+  that is most likely our problem, not RouteOpt's.</p>
+</section>
+
+<section id="walk">
+  <h2>Walk through one instance</h2>
+  <div class="ctl">
+    <label for="inst">Instance (25 customers, no cuts):</label>
+    <select id="inst"></select>
+    <span class="muted small" id="instinfo"></span>
+  </div>
+  <div class="stepbar" id="stepbar"></div>
+  <div class="walk">
+    <div>
+      <svg id="map" viewBox="0 0 540 540" role="img" aria-label="Map of the depot and customers"></svg>
+      <div class="legend" id="maplegend"></div>
+    </div>
+    <div class="panel" id="panel"></div>
+  </div>
+</section>
+
+<section id="square">
+  <h2>Why one square is enough</h2>
+  <div class="cols2">
+    <div><svg id="sq" viewBox="0 0 520 330" style="width:100%" role="img" aria-label="Linear price and squared penalty on the integer residual"></svg>
+      <div class="legend"><span><i style="background:var(--blue)"></i>linear price &mu;&middot;r</span><span><i style="background:var(--rust)"></i>square &rho;&middot;r&sup2;</span><span><i style="background:var(--text-3)"></i>gap UB &minus; L of the instance above</span></div>
+    </div>
+    <div>
+      <p>Take one customer and its residual <i>r</i> = (times served) &minus; 1. It can only be &minus;1 (missed), 0, 1 or 2
+      (served twice or three times): the dots.</p>
+      <div class="ctl"><label>linear price &mu; <input type="range" id="mu" min="-20" max="20" step="0.5" value="6"></label> <span id="muv"></span></div>
+      <div class="ctl"><label>penalty &rho; <input type="range" id="rho" min="0" max="20" step="0.1" value="3"></label> <span id="rhov"></span></div>
+      <div id="sqtext"></div>
+    </div>
+  </div>
+</section>
+
+<section id="results">
+  <h2>Across all instances</h2>
+  <p class="muted">Instances with a gap at the root. Hover a dot or a row for the numbers. The full tables are in
+  <code>results/</code>.</p>
+  <h3>25 and 50 customers, no cuts on either side: branch-and-bound nodes</h3>
+  <svg id="dots" viewBox="0 0 1180 250" style="width:100%" role="img" aria-label="Branch-and-bound nodes per instance"></svg>
+  <div class="legend"><span><i style="background:var(--blue)"></i>RouteOpt basic, one dot per instance both sides prove</span><span><i style="background:var(--rust)"></i>SOP: 0 nodes on every one</span></div>
+  <div class="cols2" style="margin-top:12px">
+    <div><h3>100 customers, tight windows</h3><div class="scroll" style="max-height:420px"><table id="t100t"></table></div></div>
+    <div><h3>100 customers, wide windows (from RouteOpt's cut root)</h3><div class="scroll" style="max-height:420px"><table id="t100w"></table></div></div>
+  </div>
+</section>
+
+<section id="repro">
+  <h2>Check it yourself</h2>
+  <p>Linux or WSL with <code>g++</code> and <code>make</code>; no RouteOpt needed for the SOP side:</p>
+<pre>git clone https://github.com/asu-trans-ai-lab/sop-vrptw-routeopt.git
+cd sop-vrptw-routeopt
+bash check_sop.sh quick     # reruns SOP on 25 and 50 customers and compares with logs/: "0 different"</pre>
+  <p class="small muted">This page's data is built by <code>explainer/build_explainer.py</code>. It recomputes every
+  listed route's cost, reduced cost, time windows and load from the instance, and replays the DP of
+  <code>ours/src/route_item_dp.cpp</code> step by step; the replay must take exactly as many steps, and end at the same
+  plan, as the reported run.</p>
+  <p class="small muted">References. You, Z. and Yang, Y. (2026), RouteOpt: an open-source modular exact solver for
+  vehicle routing problems, <i>INFORMS Journal on Computing</i>, doi 10.1287/ijoc.2025.1415. Feizollahi, M. J., Ahmed, S.
+  and Sun, X. A. (2017), Exact augmented Lagrangian duality for mixed integer linear programming, <i>Mathematical
+  Programming</i> 161, doi 10.1007/s10107-016-1012-8. Boland, N. and Eberhard, A. C. (2015), On the augmented Lagrangian
+  dual for integer programming, <i>Mathematical Programming</i> 150, doi 10.1007/s10107-014-0763-3. Solomon, M. M.
+  (1987), Algorithms for the vehicle routing and scheduling problems with time window constraints, <i>Operations
+  Research</i> 35(2).</p>
+</section>
+</main>
+<div id="tip"></div>
+
+<script src="data/headline.js"></script>
+<script src="data/overview.js"></script>
+<script>
+"use strict";
+const SOP = window.SOP;
+const NS = "http://www.w3.org/2000/svg";
+const ROUTE_COLORS = ["--s1", "--s2", "--s3", "--s4", "--s5", "--s6", "--s7", "--s8"].map(v => getComputedStyle(document.documentElement).getPropertyValue(v).trim());
+const EXPLAINED = ["R112", "R102", "R110", "R209", "RC101", "R211"];
+const fmt = (x, d) => (x === null || x === undefined || x === "") ? "" : (Math.abs(Number(x)) < 0.5 * Math.pow(10, -(d || 0)) ? 0 : Number(x)).toLocaleString("en-US", {minimumFractionDigits: d || 0, maximumFractionDigits: d || 0});
+const f1 = x => fmt(x, 1), f2 = x => fmt(x, 2);
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const tip = document.getElementById("tip");
+function showTip(ev, html) { tip.innerHTML = html; tip.style.display = "block"; tip.style.left = Math.min(ev.clientX + 14, innerWidth - 290) + "px"; tip.style.top = (ev.clientY + 14) + "px"; }
+function hideTip() { tip.style.display = "none"; }
+
+/* ---------- headline numbers ---------- */
+document.querySelectorAll("[data-h]").forEach(e => {
+  const v = e.dataset.h.split(".").reduce((o, k) => o[k], SOP.headline);
+  e.textContent = Array.isArray(v) ? v.join(", ") : fmt(v);
+});
+
+/* ---------- instance data ---------- */
+const rows25 = SOP.overview.filter(r => r.n === 25);
+const sel = document.getElementById("inst");
+EXPLAINED.forEach(i => { const r = rows25.find(x => x.inst === i); const o = document.createElement("option"); o.value = i; o.textContent = `${i}: gap ${f2(r.gap)}%, ${fmt(r.routes)} routes in the list`; sel.appendChild(o); });
+function load(i, done) {
+  if (SOP[i]) return done(SOP[i]);
+  const s = document.createElement("script"); s.src = "data/" + i + ".js"; s.onload = () => done(SOP[i]); document.head.appendChild(s);
+}
+
+let D = null, stage = 0, builder = [], pickRoute = -1, thr = null, dpK = 0, dpTimer = null, dpSpeed = 20, prep = null;
+const STAGES = ["1 The instance", "2 Prices at the root", "3 Reduced cost of a route", "4 Routes within the gap", "5 Search their combinations", "6 The certificate"];
+const bar = document.getElementById("stepbar");
+STAGES.forEach((s, k) => { if (k) { const a = document.createElement("span"); a.className = "sep"; a.textContent = "→"; bar.appendChild(a); } const b = document.createElement("button"); b.textContent = s; b.onclick = () => { stage = k; stopDP(); render(); }; bar.appendChild(b); });
+
+function dist(p, q) { return Math.floor(Math.hypot(p.x - q.x, p.y - q.y) * 10 + 1e-9) / 10; }
+function evalRoute(seq) {
+  const N = D.nodes, s = [0, ...seq, 0];
+  let cost = 0, t = 0, load = 0, bad = null;
+  for (let k = 1; k < s.length; k++) {
+    const p = N[s[k - 1]], q = N[s[k]], d = dist(p, q);
+    cost += d; t = Math.max(t + (k > 1 ? p.s : 0) + d, q.a);
+    if (!bad && t > q.b + 1e-9) bad = (s[k] === 0 ? "back at the depot" : "at customer " + s[k]) + ` at time ${f1(t)}, after its window closes at ${f1(q.b)}`;
+    if (s[k]) load += q.q;
+  }
+  if (!bad && load > D.cap) bad = `load ${load} is above the capacity ${D.cap}`;
+  const price = seq.reduce((a, c) => a + D.dual[c - 1], 0) + D.dual[D.n];
+  return {cost, price, rc: cost - price, load, bad};
+}
+
+function prepare() {
+  const R = D.routes, n = D.n;
+  const byKey = new Map(); R.forEach((r, j) => byKey.set([...r[2]].sort((a, b) => a - b).join(","), j));
+  // stack and counters at every DP step
+  const T = D.trace, stacks = [], counts = [];
+  let st = [], c = {branch: 0, memo: 0, dead: 0, lb: 0, cover: 0};
+  T.forEach(t => { st = st.slice(0, t[0] - (t[1] >= 0 ? 1 : 0)); if (t[1] >= 0) st.push(t[1]); stacks.push(st); c = Object.assign({}, c); c[t[3]]++; counts.push(c); });
+  const ro = rows25.find(x => x.inst === D.inst);
+  prep = {byKey, stacks, counts, ro, gap: D.ub - D.lp};
+}
+
+/* ---------- map ---------- */
+const map = document.getElementById("map");
+function proj() {
+  const N = D.nodes, xs = N.map(p => p.x), ys = N.map(p => p.y);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const s = 470 / Math.max(x1 - x0, y1 - y0, 1);
+  return p => [35 + (p.x - x0) * s, 505 - (p.y - y0) * s];
+}
+function light(c) {
+  const m = /^#([0-9a-f]{6})$/i.exec(c || ""); if (!m) return false;
+  const v = parseInt(m[1], 16), r = v >> 16, g = (v >> 8) & 255, b = v & 255;
+  return 0.299 * r + 0.587 * g + 0.114 * b > 150;
+}
+function drawMap(opt) {
+  map.innerHTML = "";
+  const P = proj(), N = D.nodes, gR = el("g", {}, map), gC = el("g", {}, map);
+  (opt.routes || []).forEach((rt, k) => {
+    const pts = [0, ...rt.seq, 0].map(i => P(N[i]).join(",")).join(" ");
+    el("polyline", {points: pts, fill: "none", stroke: rt.color, "stroke-width": rt.w || 2.5, "stroke-linejoin": "round", opacity: rt.op || 1, "stroke-dasharray": rt.dash || ""}, gR);
+  });
+  const maxd = Math.max(...D.dual.slice(0, D.n));
+  N.forEach((p, i) => {
+    const [x, y] = P(p);
+    if (i === 0) { el("rect", {x: x - 8, y: y - 8, width: 16, height: 16, fill: "#191919", rx: 2}, gC); el("text", {x: x + 11, y: y + 4, "font-size": 12, fill: "#5c6370"}, gC).textContent = "depot"; return; }
+    const served = opt.served ? opt.served.has(i) : false;
+    let r = 9, fill = "#fff", stroke = "#5c6370", sw = 1.5;
+    if (opt.prices) { r = 5 + 13 * Math.sqrt(D.dual[i - 1] / maxd); fill = "var(--blue-soft)"; stroke = "var(--blue)"; }
+    if (served) { fill = opt.servedColor ? opt.servedColor.get(i) : "#5c6370"; stroke = "#fff"; }
+    if (opt.hi === i) { stroke = "var(--rust)"; sw = 3.5; }
+    const c = el("circle", {cx: x, cy: y, r, fill, stroke, "stroke-width": sw}, gC);
+    if (opt.click) c.style.cursor = "pointer";
+    const tx = el("text", {x, y: y + 4, "text-anchor": "middle", "font-size": 11, fill: served && !light(fill) ? "#fff" : "#191919", "pointer-events": "none"}, gC); tx.textContent = i;
+    if (opt.prices) { tx.setAttribute("y", y - r - 3); tx.setAttribute("fill", "#191919"); }
+    c.addEventListener("mousemove", ev => showTip(ev, `<b>Customer ${i}</b><br>demand ${p.q}, window [${p.a}, ${p.b}], service ${p.s}<br>price at the root &pi;<sub>${i}</sub> = ${f2(D.dual[i - 1])}`));
+    c.addEventListener("mouseleave", hideTip);
+    if (opt.click) c.addEventListener("click", () => opt.click(i));
+  });
+  document.getElementById("maplegend").innerHTML = opt.legend || "";
+}
+
+/* ---------- stages ---------- */
+const panel = document.getElementById("panel");
+function render() {
+  [...bar.querySelectorAll("button")].forEach((b, k) => b.classList.toggle("on", k === stage));
+  [s0, s1, s2, s3, s4, s5][stage]();
+}
+function s0() {
+  drawMap({legend: "Square: the depot. Circles: customers. Hover a customer for its demand and time window."});
+  const ro = prep.ro;
+  panel.innerHTML = `<h3>${D.inst}: ${D.n} customers, vehicles of capacity ${D.cap}</h3>
+  <p>Each customer has a demand and a time window. A route leaves the depot, serves customers within their windows and
+  within the capacity, and comes back. Travel time equals distance, truncated to one decimal.</p>
+  <p>We are given an upper bound UB, the cost of the best known plan, and we must <b>prove</b> that no plan is cheaper.</p>
+  <div class="kv"><div>Upper bound UB</div><div>${f1(D.ub)}</div>
+  <div>RouteOpt basic needs</div><div>${fmt(ro.ro_nodes)} branch-and-bound nodes (${f2(ro.ro_sec)} s after the root)</div>
+  <div>SOP needs</div><div>0 nodes (${f2(ro.sop_sec)} s after the root)</div></div>
+  <p class="muted">Use the steps above to see how.</p>`;
+}
+function s1() {
+  drawMap({prices: true, legend: "Circle area: the customer's price at the root LP. Hover for the value."});
+  const top = D.dual.slice(0, D.n).map((v, i) => [v, i + 1]).sort((a, b) => b[0] - a[0]);
+  panel.innerHTML = `<h3>The root LP gives one price per customer</h3>
+  <p>Column generation solves the LP relaxation at the root. Its dual gives each customer a price &pi;<sub>i</sub>: what
+  serving that customer is worth to the LP. RouteOpt wrote this LP for us; SOP starts from it unchanged.</p>
+  <div class="kv"><div>Root LP value L</div><div>${f2(D.lp)}</div><div>Upper bound UB</div><div>${f1(D.ub)}</div>
+  <div>Gap UB &minus; L</div><div><b>${f2(prep.gap)}</b> (${f2(100 * prep.gap / D.ub)}%)</div>
+  <div>Vehicle price &pi;<sub>0</sub></div><div>${f2(D.dual[D.n])}</div></div>
+  <p>These are <b>first-order</b> prices: a plan is valued customer by customer. Two plans that use the same customers
+  get the same credit, whether or not their routes fit together. That is why the LP bound L sits below UB.</p>
+  <p class="small muted">Highest prices: ${top.slice(0, 5).map(t => `customer ${t[1]} (${f2(t[0])})`).join(", ")}.</p>`;
+}
+function s2() {
+  const lastBuilt = () => {
+    const r = builder.length ? evalRoute(builder) : null;
+    const key = [...builder].sort((a, b) => a - b).join(",");
+    const j = prep.byKey.get(key);
+    let verdict = "";
+    if (r) {
+      if (r.bad) verdict = `<p><span class="chip no">not a route</span> infeasible: ${r.bad}.</p>`;
+      else if (r.rc > prep.gap + 1e-6) verdict = `<p><span class="chip no">not in the list</span> its reduced cost ${f2(r.rc)} is above the gap ${f2(prep.gap)}. No plan cheaper than UB can use it (step 4).</p>`;
+      else if (j !== undefined) { const c = D.routes[j]; verdict = Math.abs(c[0] - r.cost) < 1e-6 ? `<p><span class="chip yes">in the list</span> reduced cost within the gap.</p>` : `<p><span class="chip yes">same customers are in the list</span> in a cheaper order (cost ${f1(c[0])}, reduced cost ${f2(c[1])}); the list keeps one route per set of customers.</p>`; }
+      else verdict = `<p><span class="chip yes">within the gap</span></p>`;
+    }
+    return {r, verdict};
+  };
+  const redraw = () => {
+    const {r, verdict} = lastBuilt();
+    drawMap({routes: builder.length ? [{seq: builder, color: "var(--rust)", w: 3}] : [], served: new Set(builder), servedColor: new Map(builder.map(c => [c, "#c0571b"])), click: i => { const k = builder.indexOf(i); if (k >= 0) builder.splice(k, 1); else builder.push(i); redraw(); }, legend: "Click customers in order to build a route; click again to remove one."});
+    panel.innerHTML = `<h3>Reduced cost: what a route costs beyond the prices</h3>
+    <div class="formula">reduced cost = route cost &minus; &Sigma;<sub>i on the route</sub> &pi;<sub>i</sub> &minus; &pi;<sub>0</sub></div>
+    <p>For any plan, its cost is L plus the reduced costs of its routes, plus a slack term that is never negative. So a
+    plan cheaper than UB can only use routes whose reduced cost is at most the gap UB &minus; L = ${f2(prep.gap)}.</p>
+    <div class="ctl"><button id="b_undo">Remove last</button><button id="b_clear">Clear</button><button id="b_rand">Show a listed route</button></div>
+    ${r ? `<div class="kv"><div>Route</div><div>depot &rarr; ${builder.join(" &rarr; ")} &rarr; depot</div><div>Cost</div><div>${f1(r.cost)}</div><div>Prices collected</div><div>${f2(r.price)}</div><div>Reduced cost</div><div><b>${f2(r.rc)}</b></div><div>Load</div><div>${r.load} of ${D.cap}</div></div>${verdict}` : `<p class="muted">No route yet: click customers on the map.</p>`}`;
+    document.getElementById("b_undo").onclick = () => { builder.pop(); redraw(); };
+    document.getElementById("b_clear").onclick = () => { builder = []; redraw(); };
+    document.getElementById("b_rand").onclick = () => { const R = D.routes; builder = [...R[Math.floor(Math.random() * R.length)][2]]; redraw(); };
+  };
+  redraw();
+}
+function s3() {
+  const R = D.routes, G = prep.gap;
+  if (thr === null || thr > G) thr = G;
+  const order = R.map((r, j) => j).sort((a, b) => R[a][1] - R[b][1]);
+  const redraw = () => {
+    const shown = pickRoute >= 0 ? [{seq: R[pickRoute][2], color: "var(--rust)", w: 3}] : [];
+    drawMap({routes: shown, served: new Set(shown.length ? R[pickRoute][2] : []), servedColor: new Map((shown.length ? R[pickRoute][2] : []).map(c => [c, "#c0571b"])), legend: pickRoute >= 0 ? "The route picked in the table." : "Pick a route in the table to draw it."});
+    const k = R.filter(r => r[1] <= thr + 1e-9).length;
+    panel.innerHTML = `<h3>Step 1: list every route within the gap</h3>
+    <p>Every elementary route with reduced cost at most ${f2(G)} is listed, one per set of customers (its cheapest order).
+    Nothing else can appear in a plan cheaper than UB. The search uses labels from the depot with an ng-route bound
+    (Baldacci, Mingozzi and Roberti 2011) to stop early.</p>
+    <svg id="hist" viewBox="0 0 520 170" style="width:100%"></svg>
+    <div class="ctl"><label>reduced cost up to <input type="range" id="thr" min="0" max="${G}" step="${G / 200}" value="${thr}"></label> <span><b>${fmt(k)}</b> of ${fmt(R.length)} routes</span></div>
+    <div class="scroll"><table><thead><tr><th>#</th><th>customers</th><th>cost</th><th>reduced cost</th></tr></thead><tbody id="rtab"></tbody></table></div>
+    <p class="small muted">A route with reduced cost 0 costs exactly what its prices pay; the routes of the LP solution are among them.</p>`;
+    // histogram
+    const H = document.getElementById("hist"), nb = 20, bins = new Array(nb).fill(0);
+    R.forEach(r => bins[Math.min(nb - 1, Math.floor(r[1] / G * nb))]++);
+    const mx = Math.max(...bins), w = 460 / nb;
+    bins.forEach((b, k2) => { const h = b ? Math.max(2, 120 * b / mx) : 0; const x = 40 + k2 * w; const lo = k2 * G / nb;
+      const rc = el("rect", {x: x + 1, y: 140 - h, width: w - 2, height: h, rx: 2, fill: lo <= thr ? "var(--rust)" : "#d6d9de"}, H);
+      rc.addEventListener("mousemove", ev => showTip(ev, `${fmt(b)} routes with reduced cost in [${f2(lo)}, ${f2(lo + G / nb)})`)); rc.addEventListener("mouseleave", hideTip); });
+    el("line", {x1: 40, x2: 500, y1: 140, y2: 140, stroke: "#8a909a"}, H);
+    [[0, "0"], [G, "gap " + f2(G)]].forEach(([v, t]) => { const tx = el("text", {x: 40 + 460 * v / G, y: 158, "font-size": 12, fill: "#5c6370", "text-anchor": v ? "end" : "start"}, H); tx.textContent = t; });
+    el("text", {x: 40, y: 14, "font-size": 12, fill: "#5c6370"}, H).textContent = "routes by reduced cost";
+    const tb = document.getElementById("rtab");
+    order.slice(0, 400).forEach(j => { const r = R[j]; const tr = document.createElement("tr"); if (j === pickRoute) tr.className = "pick";
+      tr.innerHTML = `<td>${j}</td><td>${r[2].join(" ")}</td><td>${f1(r[0])}</td><td>${f2(r[1])}</td>`; tr.style.cursor = "pointer"; tr.onclick = () => { pickRoute = j; redraw(); }; tb.appendChild(tr); });
+    if (R.length > 400) { const tr = document.createElement("tr"); tr.innerHTML = `<td colspan="4" class="muted">... ${fmt(R.length - 400)} more, by reduced cost</td>`; tb.appendChild(tr); }
+    document.getElementById("thr").oninput = e => { thr = +e.target.value; redraw(); };
+  };
+  redraw();
+}
+const EVENT_TEXT = {
+  branch: (t, s) => `<b>Branch on customer ${t[4]}</b>: of the customers not yet served it has the fewest usable routes left. Try each of them in order of reduced cost.`,
+  memo: () => `<b>Drop</b>: the same customers were already served with the same number of routes at no higher reduced cost.`,
+  dead: t => `<b>Drop</b>: customer ${t[4]} has no route left that avoids the customers already served and fits the gap.`,
+  lb: t => `<b>Drop</b>: reduced cost used plus a look-ahead bound (${f2(t[5])}) for the customers still open exceeds the gap.`,
+  cover: (t, s) => `<b>Every customer served exactly once.</b> A plan of cost ${f1(s.reduce((a, j) => a + D.routes[j][0], 0))}.`
+};
+function stopDP() { if (dpTimer) { clearInterval(dpTimer); dpTimer = null; } }
+function s4() {
+  const T = D.trace, N = T.length;
+  dpK = Math.min(dpK, N - 1);
+  const draw = () => {
+    const t = T[dpK], st = prep.stacks[dpK], c = prep.counts[dpK];
+    const served = new Map(); st.forEach((j, k) => D.routes[j][2].forEach(i => served.set(i, ROUTE_COLORS[k % 8])));
+    drawMap({routes: st.map((j, k) => ({seq: D.routes[j][2], color: ROUTE_COLORS[k % 8], w: 2.5})), served: new Set(served.keys()), servedColor: served, hi: t[3] === "branch" || t[3] === "dead" ? t[4] : -1, legend: "Filled: customers served by the routes chosen so far (one colour per route). Ring: the customer the search branches on."});
+    const g = t[2];
+    panel.innerHTML = `<h3>Step 2: search the combinations once (no tree)</h3>
+    <p>A depth-first search over the <b>cumulative service state</b>: the set of customers already served, and how many
+    routes are used. Each move adds one listed route that serves no customer twice. Reduced costs only add up: no LP is solved.</p>
+    <div class="ctl"><button id="d_first">|&lt;</button><button id="d_back">&lt;</button><button class="primary" id="d_play">${dpTimer ? "Pause" : "Play"}</button><button id="d_next">&gt;</button><button id="d_last">&gt;|</button>
+      <label class="small">speed <input type="range" id="d_speed" min="1" max="200" value="${dpSpeed}" style="width:110px"></label></div>
+    <svg id="spark" viewBox="0 0 520 70" style="width:100%"></svg>
+    <div class="kv"><div>Step</div><div><b>${fmt(dpK + 1)}</b> of ${fmt(N)}</div><div>Customers served</div><div>${served.size} of ${D.n}, with ${st.length} route${st.length === 1 ? "" : "s"}</div>
+    <div>Reduced cost used</div><div>${f2(g)} of the gap ${f2(prep.gap)}</div></div>
+    <div class="bar"><span style="width:${Math.min(100, 100 * g / prep.gap)}%"></span></div>
+    <div class="event ${t[3]}">${EVENT_TEXT[t[3]](t, st)}</div>
+    <div class="small muted">So far: ${fmt(c.branch)} branched, ${fmt(c.memo)} dropped as seen before, ${fmt(c.dead + c.lb)} dropped by a bound, ${fmt(c.cover)} complete plans.</div>`;
+    const S = document.getElementById("spark"), md = Math.max(...T.map(x => x[0])), sx = k => 10 + 500 * k / Math.max(1, N - 1), sy = d => 8 + 50 * d / Math.max(1, md);
+    el("polyline", {points: T.map((x, k) => sx(k) + "," + sy(x[0])).join(" "), fill: "none", stroke: "#b8bcc4", "stroke-width": 1}, S);
+    T.forEach((x, k) => { if (x[3] === "cover") el("circle", {cx: sx(k), cy: sy(x[0]), r: 4, fill: "var(--ok)"}, S); });
+    el("line", {x1: sx(dpK), x2: sx(dpK), y1: 2, y2: 64, stroke: "var(--rust)", "stroke-width": 2}, S);
+    el("text", {x: 10, y: 68, "font-size": 10, fill: "#8a909a"}, S).textContent = "depth of the search, step by step (green: a complete plan)";
+    S.addEventListener("click", ev => { const b = S.getBoundingClientRect(); dpK = Math.max(0, Math.min(N - 1, Math.round((ev.clientX - b.left) / b.width * 520 - 10) / 500 * (N - 1) | 0)); draw(); });
+    S.style.cursor = "pointer";
+    const go = k => { dpK = Math.max(0, Math.min(N - 1, k)); draw(); };
+    document.getElementById("d_first").onclick = () => { stopDP(); go(0); };
+    document.getElementById("d_back").onclick = () => { stopDP(); go(dpK - 1); };
+    document.getElementById("d_next").onclick = () => { stopDP(); go(dpK + 1); };
+    document.getElementById("d_last").onclick = () => { stopDP(); go(N - 1); };
+    document.getElementById("d_speed").oninput = e => { dpSpeed = +e.target.value; if (dpTimer) { stopDP(); play(); } };
+    document.getElementById("d_play").onclick = () => { if (dpTimer) { stopDP(); draw(); } else play(); };
+    const play = () => { if (dpK >= N - 1) dpK = 0; const per = Math.max(1, Math.round(dpSpeed * N / 4000)); dpTimer = setInterval(() => { if (dpK >= N - 1) { stopDP(); draw(); return; } dpK = Math.min(N - 1, dpK + per); draw(); }, 1000 / Math.min(dpSpeed, 30)); draw(); };
+  };
+  draw();
+}
+function s5() {
+  const best = D.best, served = new Map(); best.forEach((j, k) => D.routes[j][2].forEach(i => served.set(i, ROUTE_COLORS[k % 8])));
+  drawMap({routes: best.map((j, k) => ({seq: D.routes[j][2], color: ROUTE_COLORS[k % 8], w: 3})), served: new Set(served.keys()), servedColor: served, legend: "The cheapest plan the search found, one colour per route."});
+  const covers = prep.counts[D.trace.length - 1].cover, ro = prep.ro, same = Math.abs(D.best_cost - D.ub) < 1e-6;
+  panel.innerHTML = `<h3>The search finished: that is the proof</h3>
+  <p>The search looked at every combination of listed routes that serves each customer exactly once and stays within
+  the gap. ${covers === 1 ? "It found one complete plan, of cost" : `It found ${fmt(covers)} complete plans; the cheapest costs`} <b>${f1(D.best_cost)}</b>${same ? ", which equals UB" : ""}.</p>
+  <p>${same ? "So UB is optimal" : "So this plan is optimal"}: any cheaper plan would have to use only listed routes and
+  would have been found. The proof took <b>0 branch-and-bound nodes</b> and ${fmt(D.trace.length)} search steps, which add
+  reduced costs and never solve an LP.</p>
+  <div class="kv"><div>RouteOpt basic</div><div>${fmt(ro.ro_nodes)} nodes, ${f2(ro.ro_sec)} s after the root</div>
+  <div>SOP</div><div>0 nodes: ${fmt(ro.routes)} routes listed and ${fmt(D.trace.length)} search steps, ${f2(ro.sop_sec)} s after the root</div></div>
+  <h3>Where the square comes in</h3>
+  <p>Why may the search skip every plan that misses or repeats a customer? Add &rho;&middot;&Sigma; r<sub>i</sub>&sup2; to the
+  prices, with r<sub>i</sub> = (times customer i is served) &minus; 1. Each such plan has some r<sub>i</sub> &ne; 0, an
+  integer, so it pays at least &rho;. With &rho; above the gap ${f2(prep.gap)}, it is priced above UB and cannot win.
+  What is left are the exact covers within the gap: what the search checked.
+  <a href="#square">See the picture.</a></p>`;
+}
+
+sel.onchange = () => { stopDP(); load(sel.value, d => { D = d; builder = []; pickRoute = -1; thr = null; dpK = 0; prepare(); document.getElementById("instinfo").textContent = `L = ${f2(D.lp)}, UB = ${f1(D.ub)}`; render(); drawSquare(); }); };
+
+/* ---------- the square ---------- */
+function drawSquare() {
+  const S = document.getElementById("sq"); S.innerHTML = "";
+  if (D && S.dataset.inst !== D.inst) { const G0 = D.ub - D.lp, m = Math.max(20, Math.ceil(2 * G0));
+    const R = document.getElementById("rho"), M = document.getElementById("mu");
+    R.max = m; M.min = -m; M.max = m; R.value = (G0 / 2).toFixed(1); M.value = (G0 / 2).toFixed(1); S.dataset.inst = D.inst; }
+  const mu = +document.getElementById("mu").value, rho = +document.getElementById("rho").value, G = D ? D.ub - D.lp : 5;
+  document.getElementById("muv").textContent = mu.toFixed(1); document.getElementById("rhov").textContent = rho.toFixed(1);
+  const top = Math.max(24, 1.35 * G), step = top > 60 ? 20 : top > 30 ? 10 : 5;
+  const X = r => 70 + (r + 1.5) * 110, Y = v => 170 - v * 140 / top;
+  for (let v = -Math.floor(top / step) * step; v <= top; v += step) { el("line", {x1: 50, x2: 510, y1: Y(v), y2: Y(v), stroke: "#eceef1"}, S); el("text", {x: 44, y: Y(v) + 4, "font-size": 11, fill: "#8a909a", "text-anchor": "end"}, S).textContent = v; }
+  el("line", {x1: 50, x2: 510, y1: Y(0), y2: Y(0), stroke: "#8a909a"}, S);
+  el("line", {x1: 50, x2: 510, y1: Y(G), y2: Y(G), stroke: "#8a909a", "stroke-dasharray": "5 4"}, S);
+  el("text", {x: 508, y: Y(G) - 5, "font-size": 11, fill: "#5c6370", "text-anchor": "end"}, S).textContent = "gap " + G.toFixed(2);
+  const lin = [], sq = [];
+  for (let r = -1.4; r <= 2.4; r += 0.05) { lin.push(X(r) + "," + Y(Math.max(-top, Math.min(top, mu * r)))); sq.push(X(r) + "," + Y(Math.min(top, rho * r * r))); }
+  el("polyline", {points: lin.join(" "), fill: "none", stroke: "var(--blue)", "stroke-width": 1.5, opacity: .5}, S);
+  el("polyline", {points: sq.join(" "), fill: "none", stroke: "var(--rust)", "stroke-width": 1.5, opacity: .5}, S);
+  [-1, 0, 1, 2].forEach(r => {
+    el("circle", {cx: X(r), cy: Y(Math.max(-top, Math.min(top, mu * r))), r: 6, fill: "var(--blue)", stroke: "#fff", "stroke-width": 2}, S);
+    el("circle", {cx: X(r), cy: Y(Math.min(top, rho * r * r)), r: 6, fill: "var(--rust)", stroke: "#fff", "stroke-width": 2}, S);
+    if (rho * r * r > top) el("text", {x: X(r) + 9, y: Y(top) + 4, "font-size": 11, fill: "var(--rust)"}, S).textContent = `${fmt(rho * r * r, 1)} \u2191`;
+    el("text", {x: X(r), y: 318, "font-size": 12, fill: "#5c6370", "text-anchor": "middle"}, S).textContent = `r = ${r}`;
+    el("text", {x: X(r), y: 302, "font-size": 11, fill: "#8a909a", "text-anchor": "middle"}, S).textContent = ["missed", "served once", "served twice", "three times"][r + 1];
+  });
+  el("text", {x: 52, y: 14, "font-size": 12, fill: "#5c6370"}, S).textContent = "charge added to a plan, by the residual of one customer";
+  const ok = rho > G;
+  document.getElementById("sqtext").innerHTML = `<p><b>A linear price</b> adds &mu;&middot;r: ${fmt(mu, 1)} at r = +1 and ${fmt(-mu, 1)} at r = &minus;1.
+  Whatever &mu;, it charges one side only by crediting the other: it cannot charge missing and repeating at once.</p>
+  <p><b>The square</b> adds &rho;&middot;r&sup2;: ${rho.toFixed(1)} at r = &plusmn;1 and ${(4 * rho).toFixed(1)} at r = 2. Every
+  r &ne; 0 is charged at least &rho;, because r is an integer.</p>
+  <p class="event ${ok ? "cover" : "memo"}">${ok ? `&rho; = ${rho.toFixed(1)} is above the gap ${G.toFixed(2)}: every plan that misses or repeats a customer is priced above UB. Only exact covers can still win, and the search checks them all.` : `&rho; = ${rho.toFixed(1)} is not above the gap ${G.toFixed(2)} of ${D ? D.inst : "the instance"}: a plan that misses or repeats a customer could still be priced below UB. Move &rho; past the dashed line.`}</p>`;
+}
+document.getElementById("mu").oninput = drawSquare; document.getElementById("rho").oninput = drawSquare;
+
+/* ---------- results ---------- */
+(function dots() {
+  const S = document.getElementById("dots"), rows = SOP.overview.filter(r => (r.n === 25 || r.n === 50) && r.ro === "proved" && r.sop === "proved" && +r.gap > 0);
+  const mx = Math.max(...rows.map(r => +r.ro_nodes)), X = v => 200 + 940 * Math.log10(v) / Math.log10(mx * 1.3);
+  [1, 10, 100, 1000, 10000].filter(v => v <= mx * 1.3).forEach(v => { el("line", {x1: X(v), x2: X(v), y1: 10, y2: 222, stroke: "#eceef1"}, S); el("text", {x: X(v), y: 238, "font-size": 12, fill: "#8a909a", "text-anchor": "middle"}, S).textContent = fmt(v); });
+  el("text", {x: 200, y: 250, "font-size": 11, fill: "#8a909a"}, S).textContent = "RouteOpt basic, branch-and-bound nodes (log scale)";
+  [[25, 62], [50, 172]].forEach(([n, y]) => {
+    const rs = rows.filter(r => r.n === n), h = SOP.headline["n" + n];
+    el("text", {x: 10, y: y - 6, "font-size": 13, fill: "#191919", "font-weight": 600}, S).textContent = `${n} customers`;
+    el("text", {x: 10, y: y + 12, "font-size": 12, fill: "#5c6370"}, S).textContent = `${rs.length} instances both prove`;
+    el("rect", {x: 150, y: y - 14, width: 30, height: 28, rx: 4, fill: "var(--rust-soft)", stroke: "var(--rust)"}, S);
+    el("text", {x: 165, y: y + 5, "font-size": 13, fill: "var(--rust)", "text-anchor": "middle", "font-weight": 600}, S).textContent = "0";
+    const seen = {};
+    rs.forEach(r => { const v = +r.ro_nodes, key = Math.round(X(v) / 8); seen[key] = (seen[key] || 0) + 1; const k = seen[key] - 1, dy = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 9;
+      const c = el("circle", {cx: X(v), cy: y + dy, r: 5, fill: "var(--blue)", stroke: "#fff", "stroke-width": 1.5}, S);
+      c.addEventListener("mousemove", ev => showTip(ev, `<b>${r.inst}</b>, ${n} customers, gap ${f2(r.gap)}%<br>RouteOpt basic: ${fmt(r.ro_nodes)} nodes, ${f2(r.ro_sec)} s after the root<br>SOP: 0 nodes, ${fmt(r.routes)} routes, ${f2(r.sop_sec)} s after the root`)); c.addEventListener("mouseleave", hideTip); });
+    el("line", {x1: X(h.ro_median_nodes), x2: X(h.ro_median_nodes), y1: y - 48, y2: y + 48, stroke: "#191919", "stroke-width": 1.5, "stroke-dasharray": "3 3"}, S);
+    el("text", {x: X(h.ro_median_nodes) + 6, y: y - 40, "font-size": 12, fill: "#191919"}, S).textContent = `median ${fmt(h.ro_median_nodes)}`;
+  });
+})();
+const STATUS = {"time limit": "not proved in 600 s", "no cut root": "no cut root to start from", "not proved": "not proved", "stopped past root": "went on to branch"};
+function chip(s, extra) {
+  s = STATUS[s] || s;
+  if (s === "proved") return `<span class="chip yes">proved${extra ? " " + extra : ""}</span>`;
+  if (!s) return "";
+  return `<span class="chip no">${s}</span>`;
+}
+(function tables() {
+  const T = document.getElementById("t100t"), rows = SOP.overview.filter(r => r.n === 100 && r.windows === "tight" && +r.gap > 0);
+  T.innerHTML = `<thead><tr><th>instance</th><th>gap %</th><th>RouteOpt basic</th><th>SOP, no cuts</th><th>RouteOpt with cuts</th><th>SOP from its cut root</th></tr></thead><tbody>` +
+    rows.map(r => `<tr title="after the root: RouteOpt basic ${f2(r.ro_sec)} s, SOP ${f2(r.sop_sec)} s; with cuts: RouteOpt ${f2(r.rocut_sec)} s, SOP ${f2(r.cut_sec)} s"><td>${r.inst}</td><td>${f2(r.gap)}</td>
+      <td>${r.ro === "proved" ? `<span class="chip yes">${fmt(r.ro_nodes)} nodes</span>` : chip(r.ro)}</td>
+      <td>${r.sop === "proved" ? `<span class="chip zero">0 nodes</span>` : chip(r.sop)}</td>
+      <td>${r.rocut === "proved" ? `<span class="chip yes">at the root</span>` : chip(r.rocut)}</td>
+      <td>${r.cut === "proved" ? `<span class="chip zero">0 nodes</span>` : chip(r.cut)}</td></tr>`).join("") + "</tbody>";
+  const W = document.getElementById("t100w"), rw = SOP.overview.filter(r => r.n === 100 && r.windows === "wide" && r.cut !== "no gap at root");
+  W.innerHTML = `<thead><tr><th>instance</th><th>gap % after cuts</th><th>RouteOpt with cuts</th><th>SOP from its cut root</th></tr></thead><tbody>` +
+    rw.map(r => `<tr><td>${r.inst}</td><td>${f2(r.cut_gap)}</td><td>${r.rocut === "proved" ? `<span class="chip yes">at the root</span>` : chip(r.rocut_note || r.rocut)}</td><td>${r.cut === "proved" ? `<span class="chip zero">0 nodes</span>` : chip(r.cut)}</td></tr>`).join("") + "</tbody>";
+})();
+
+sel.onchange();
+</script>
+</body>
+</html>

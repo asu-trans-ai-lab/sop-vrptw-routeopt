@@ -1,0 +1,33 @@
+application type: VRPTW
+instance name= C201
+VRPTW MODE= CAP_MAIN_RESOURCE
+#########################################################################################
+tree size= 0 lb= 0 ub= 589.1
+#########################################################################################
+idx= 0 value= 0 enu= 0
+-----------------------------------------------------------------------------------------
+ ****** Pricing Level: LIGHT HEUR ****** 
+it= 30  ncol= 1203  ncstr= 101  mt= 0.1   spt= 0.1   lpval= 657.7     ub= 589.1    
+it= 60  ncol= 2103  ncstr= 101  mt= 0.1   spt= 0.1   lpval= 605.4     ub= 589.1    
+it= 90  ncol= 2956  ncstr= 101  mt= 0.1   spt= 0.1   lpval= 588.9     ub= 589.1    
+it= 120 ncol= 3328  ncstr= 101  mt= 0.1   spt= 0.1   lpval= 588.8     ub= 589.1    
+it= 125 ncol= 3367  ncstr= 101  mt= 0.0   spt= 0.0   lpval= 588.8     ub= 589.1    
+ ****** Pricing Level: HEAVY HEUR ****** 
+it= 30  ncol= 3803  ncstr= 101  mt= 0.3   spt= 0.1   lpval= 589.1     ub= 589.1    
+it= 31  ncol= 3803  ncstr= 101  mt= 0.0   spt= 0.0   lpval= 589.1     ub= 589.1    
+ ****** Pricing Level: EXACT ****** 
+it= 18  ncol= 12619 ncstr= 101  mt= 0.9   spt= 0.2   lpval= 589.1     ub= 589.1    
+-----------------------------------------------------------------------------------------
+elapsed time= 2.39 s.
+-----------------------------------------------------------------------------------------
+[1;36m[REMIND] arc memory is used due to long route length in function callCutting at /home/claude/ext/routeopt_paper_snapshot/code/RouteOpt/packages/application/cvrp/src/main/src/call_cutting.cpp:402[0m
+#########################################################################################
+[32m<Instance: C201>
+<Solution>
+<UB= 589.1>
+<LB= 589.1>
+<Elapsed Time= 2.4>
+<Nodes Explored= 1>
+<Global Gap= 0%>[0m
+#########################################################################################
+CUTROOT_END done WALL 3.04

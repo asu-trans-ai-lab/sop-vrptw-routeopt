@@ -1,0 +1,9 @@
+file R207_ng12.txt
+ub 575.500000 lp_with_cuts 571.291336 gap 4.208664 customers 50
+routes_read 71048 routes_rc_within_gap 71048 skipped_artificial 0 skipped_nonelementary 0
+dp_nodes 48842 covers_within_gap 1 seconds 0.228222 complete 1 memo 1
+prune 1 memo_cost 1 memo_entries 47386 memo_full 0 cut_cap 0 cut_count 0 cut_dead 47698 cut_lb 0
+best_true_cost 575.500000 vehicles 3
+  route col 1809 cost 242.5000 rc 1.224339 : 28 12 3 33 50 1 30 32 11 49 19 10 20 9 35 34 29 24 25 4 26
+  route col 11550 cost 130.5000 rc 2.569557 : 2 42 43 15 23 39 22 41 21 40
+  route col 414 cost 202.5000 rc 0.414769 : 27 31 7 48 47 36 46 45 8 18 6 37 44 14 38 16 17 5 13

@@ -1,0 +1,9 @@
+file /tmp/list_25_R209.txt
+ub 370.700000 lp_with_cuts 364.050000 gap 6.650000 customers 25
+routes_read 1834 routes_rc_within_gap 1834 skipped_artificial 0 skipped_nonelementary 0
+dp_nodes 1401 covers_within_gap 1 seconds 0.000605 complete 1 memo 1
+prune 1 memo_cost 0 memo_entries 1398 memo_full 0 cut_cap 0 cut_count 0 cut_dead 1387 cut_lb 0
+best_true_cost 370.700000 vehicles 2
+  route col 97 cost 139.2000 rc 0.000000 : 18 8 7 19 11 10 20 9 3 1
+  route col 1832 cost 231.5000 rc 6.650000 : 12 21 2 15 14 16 5 17 6 13 22 23 4 25 24
+dp_wall 0.01

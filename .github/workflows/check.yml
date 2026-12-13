@@ -1,0 +1,19 @@
+name: check
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  sop:
+    name: SOP reruns match the reported runs (25 customers)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: make -C ours
+      - run: bash check_sop.sh smoke
+  explainer:
+    name: explainer data rebuilt from the package equals the committed data
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python3 explainer/build_explainer.py
+      - run: git diff --exit-code docs/data

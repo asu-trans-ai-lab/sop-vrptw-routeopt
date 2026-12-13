@@ -1,0 +1,39 @@
+application type: VRPTW
+instance name= C203
+VRPTW MODE= CAP_MAIN_RESOURCE
+#########################################################################################
+tree size= 0 lb= 0 ub= 588.7
+#########################################################################################
+idx= 0 value= 0 enu= 0
+-----------------------------------------------------------------------------------------
+ ****** Pricing Level: LIGHT HEUR ****** 
+it= 30  ncol= 1203  ncstr= 101  mt= 0.1   spt= 0.1   lpval= 1422.1    ub= 588.7    
+it= 60  ncol= 2103  ncstr= 101  mt= 0.2   spt= 0.1   lpval= 1068.6    ub= 588.7    
+it= 90  ncol= 3003  ncstr= 101  mt= 0.2   spt= 0.1   lpval= 901.4     ub= 588.7    
+it= 120 ncol= 3903  ncstr= 101  mt= 0.4   spt= 0.1   lpval= 780.3     ub= 588.7    
+it= 150 ncol= 4803  ncstr= 101  mt= 0.4   spt= 0.1   lpval= 692.9     ub= 588.7    
+it= 165 ncol= 5223  ncstr= 101  mt= 0.1   spt= 0.1   lpval= 679.3     ub= 588.7    
+ ****** Pricing Level: HEAVY HEUR ****** 
+it= 30  ncol= 6123  ncstr= 101  mt= 0.5   spt= 0.9   lpval= 610.6     ub= 588.7    
+it= 60  ncol= 6931  ncstr= 101  mt= 0.4   spt= 0.9   lpval= 610.9     ub= 588.7    
+it= 90  ncol= 7538  ncstr= 101  mt= 0.4   spt= 0.7   lpval= 603.6     ub= 588.7    
+it= 120 ncol= 8059  ncstr= 101  mt= 0.3   spt= 0.7   lpval= 602.9     ub= 588.7    
+it= 133 ncol= 8270  ncstr= 101  mt= 0.1   spt= 0.3   lpval= 602.9     ub= 588.7    
+ ****** Pricing Level: EXACT ****** 
+it= 30  ncol= 6907  ncstr= 101  mt= 2.1   spt= 8.7   lpval= 598.3     ub= 588.7    
+it= 60  ncol= 9008  ncstr= 101  mt= 1.5   spt= 17.7  lpval= 590.2     ub= 588.7    
+it= 78  ncol= 7624  ncstr= 101  mt= 0.6   spt= 8.1   lpval= 588.7     ub= 588.7    
+-----------------------------------------------------------------------------------------
+elapsed time= 46.74 s.
+-----------------------------------------------------------------------------------------
+[1;36m[REMIND] arc memory is used due to long route length in function callCutting at /home/claude/ext/routeopt_paper_snapshot/code/RouteOpt/packages/application/cvrp/src/main/src/call_cutting.cpp:402[0m
+#########################################################################################
+[32m<Instance: C203>
+<Solution>
+<UB= 588.7>
+<LB= 588.7>
+<Elapsed Time= 46.7>
+<Nodes Explored= 1>
+<Global Gap= 0%>[0m
+#########################################################################################
+CUTROOT_END done WALL 47.50

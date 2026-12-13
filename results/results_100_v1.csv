@@ -1,0 +1,57 @@
+instance,cls,windows,customers,ub,root_gap_pct,ro_status,ro_bb_nodes,ro_after_root_sec,ours_status,list_routes,ours_after_root_sec,cut_gap_pct,cut_r1cs,cut_rccs,cut_list_routes,cut_list_sec,cut_dp_sec,cut_after_root_sec,cut_status,rocut_status,rocut_after_root_sec,rocut_note
+C101,C1,tight,100,827.3,0.0,proved,1,0.0,no gap at root,,,,,,,,,,no gap at root,,,
+C102,C1,tight,100,827.3,0.0,proved,1,0.0,no gap at root,,,,,,,,,,no gap at root,,,
+C103,C1,tight,100,826.3,0.0,proved,1,0.0,no gap at root,,,,,,,,,,no gap at root,,,
+C104,C1,tight,100,822.9,0.0,proved,1,0.0,no gap at root,,,,,,,,,,no gap at root,,,
+C105,C1,tight,100,827.3,0.0,proved,1,0.0,no gap at root,,,,,,,,,,no gap at root,,,
+C106,C1,tight,100,827.3,0.0,proved,1,0.0,no gap at root,,,,,,,,,,no gap at root,,,
+C107,C1,tight,100,827.3,0.0,proved,1,0.0,no gap at root,,,,,,,,,,no gap at root,,,
+C108,C1,tight,100,827.3,0.0,proved,1,0.0,no gap at root,,,,,,,,,,no gap at root,,,
+C109,C1,tight,100,827.3,0.0,proved,1,0.0,no gap at root,,,,,,,,,,no gap at root,,,
+C201,C2,wide,100,589.1,0.0,,,,no gap at root,,,,,,,,,,no gap at root,proved,,
+C202,C2,wide,100,589.1,0.0,,,,no gap at root,,,,,,,,,,no gap at root,proved,,
+C203,C2,wide,100,588.7,0.0,,,,no gap at root,,,,,,,,,,no gap at root,proved,,
+C204,C2,wide,100,588.1,0.0,,,,no gap at root,,,,,,,,,,no gap at root,proved,,
+C205,C2,wide,100,586.4,0.0,,,,no gap at root,,,,,,,,,,no gap at root,proved,,
+C206,C2,wide,100,586.0,0.0,,,,no gap at root,,,,,,,,,,no gap at root,proved,,
+C207,C2,wide,100,585.8,0.0,,,,no gap at root,,,,,,,,,,no gap at root,proved,,
+C208,C2,wide,100,585.8,0.0,,,,no gap at root,,,,,,,,,,no gap at root,proved,,
+R101,R1,tight,100,1637.7,0.4,proved,11,2.25,proved,3189,0.368,0.2259,3,0,1496,0.017,0.158,0.175,proved,proved,0.11,
+R102,R1,tight,100,1466.6,0.0,proved,1,0.0,no gap at root,,,,,,,,,,no gap at root,,,
+R103,R1,tight,100,1208.7,0.1788,proved,9,13.62,proved,3681,0.066,0.0547,69,0,15324,0.132,2.825,2.957,proved,proved,0.05,
+R104,R1,tight,100,971.5,1.5393,time limit,,,dp not finished,3406468,,0.6087,133,0,129717,2.176,41.539,43.715,proved,proved,2.94,
+R105,R1,tight,100,1355.3,0.6757,proved,33,18.79,proved,28925,13.204,0.166,91,0,4070,0.036,0.01,0.046,proved,proved,0.15,
+R106,R1,tight,100,1234.6,0.623,proved,27,25.41,proved,80237,548.147,0.2037,81,0,5213,0.079,0.056,0.135,proved,proved,0.22,
+R107,R1,tight,100,1064.6,1.0672,proved,117,117.8,dp not finished,478789,,0.7151,78,0,144157,1.301,337.081,338.382,proved,proved,2.6,
+R108,R1,tight,100,932.1,2.0147,time limit,,,list not finished,9515121,,0.7809,126,1,408832,6.948,359.488,366.436,proved,proved,6.7,
+R109,R1,tight,100,1146.9,1.1004,proved,335,178.11,dp not finished,220650,,0.57,72,0,32491,0.22,3.603,3.823,proved,proved,22.05,
+R110,R1,tight,100,1068.0,1.1642,proved,481,393.89,dp not finished,382537,,0.6637,91,0,57519,0.569,5.396,5.965,proved,proved,1.32,
+R111,R1,tight,100,1048.7,1.3317,time limit,,,dp not finished,925058,,0.6372,94,0,81650,0.83,92.921,93.751,proved,proved,28.19,
+R112,R1,tight,100,948.6,2.3182,time limit,,,list not finished,9534070,,0.7076,171,3,207238,5.713,95.689,101.402,proved,proved,71.65,
+R201,R2,wide,100,1143.2,,,,,not run,,,0.1376,9,0,12494,0.118,0.199,0.317,proved,proved,0.21,
+R202,R2,wide,100,1029.6,,,,,not run,,,0.2282,184,0,511950,224.727,,,list not finished,stopped past root,,went on to branch
+R203,R2,wide,100,870.8,,,,,not run,,,0.7813,334,0,13675967,458.336,,,list not finished,not proved,,out of memory
+R204,R2,wide,100,731.3,,,,,not run,,,1.9706,0,0,3159946,90.525,,,list not finished,not proved,,out of memory
+R205,R2,wide,100,949.8,,,,,not run,,,0.3292,117,0,768031,49.717,,,list not finished,stopped past root,,went on to branch
+R206,R2,wide,100,875.9,,,,,not run,,,0.8111,358,0,2761404,115.289,,,list not finished,stopped past root,,went on to branch
+R207,R2,wide,100,794.0,,,,,not run,,,,,,,,,,no cut root,not proved,,crashed
+R208,R2,wide,100,701.0,,,,,not run,,,,,,,,,,no cut root,not proved,,crashed
+R209,R2,wide,100,854.8,,,,,not run,,,0.2948,150,0,11428,45.397,,,list not finished,not proved,,900 s limit at the root
+R210,R2,wide,100,900.5,,,,,not run,,,0.6836,135,0,95645,48.743,,,list not finished,stopped past root,,went on to branch
+R211,R2,wide,100,746.7,,,,,not run,,,,,,,,,,no cut root,not proved,,crashed
+RC101,RC1,tight,100,1619.8,2.2043,proved,297,101.36,proved,181455,8.381,0.6885,77,3,11617,0.055,0.179,0.234,proved,proved,0.19,
+RC102,RC1,tight,100,1457.4,3.5089,time limit,,,dp not finished,4035969,,0.0875,227,6,1184,0.342,0.008,0.35,proved,proved,0.75,
+RC103,RC1,tight,100,1258.0,2.58,time limit,,,dp not finished,2855108,,0.5975,149,8,48972,4.205,0.563,4.768,proved,proved,1.39,
+RC104,RC1,tight,100,1132.3,2.7446,time limit,,,list not finished,9478552,,0.6428,116,14,99717,7.954,0.852,8.806,proved,proved,9.96,
+RC105,RC1,tight,100,1513.7,2.7598,proved,469,279.9,dp not finished,900693,,0.5613,103,4,14918,0.324,0.215,0.539,proved,proved,0.35,
+RC106,RC1,tight,100,1372.7,3.9269,time limit,,,dp not finished,5289721,,0.7836,267,4,55420,1.046,23.111,24.157,proved,proved,43.27,
+RC107,RC1,tight,100,1207.8,2.0227,time limit,,,proved,539791,44.346,0.464,100,14,7059,0.727,0.024,0.751,proved,proved,0.46,
+RC108,RC1,tight,100,1114.2,3.6631,time limit,,,list not finished,10278796,,0.6642,145,16,35875,22.66,0.083,22.743,proved,proved,3.14,
+RC201,RC2,wide,100,1261.8,,,,,not run,,,0.2576,46,0,54316,0.552,0.139,0.691,proved,proved,0.43,
+RC202,RC2,wide,100,1092.3,,,,,not run,,,0.2975,38,0,63226,0.801,0.478,1.279,proved,proved,1.64,
+RC203,RC2,wide,100,923.7,,,,,not run,,,1.185,0,0,1789475,55.751,,,list not finished,not proved,,crashed
+RC204,RC2,wide,100,783.5,,,,,not run,,,,,,,,,,no cut root,not proved,,900 s limit at the root
+RC205,RC2,wide,100,1154.0,,,,,not run,,,0.1776,112,0,19627,1.104,0.145,1.249,proved,proved,0.63,
+RC206,RC2,wide,100,1051.1,,,,,not run,,,0.9942,150,0,2112612,67.997,,,list not finished,stopped past root,,went on to branch
+RC207,RC2,wide,100,962.9,,,,,not run,,,0.1463,176,0,26853,85.71,,,list not finished,proved,8.57,
+RC208,RC2,wide,100,776.1,,,,,not run,,,2.1416,0,0,496806,33.488,,,list not finished,not proved,,900 s limit at the root

@@ -1,0 +1,24 @@
+application type: VRPTW
+instance name= R211
+VRPTW MODE= CAP_MAIN_RESOURCE
+#########################################################################################
+tree size= 0 lb= 0 ub= 746.7
+#########################################################################################
+idx= 0 value= 0 enu= 0
+-----------------------------------------------------------------------------------------
+ ****** Pricing Level: LIGHT HEUR ****** 
+it= 30  ncol= 1203  ncstr= 101  mt= 0.1   spt= 0.1   lpval= 1392.4    ub= 746.7    
+it= 60  ncol= 2103  ncstr= 101  mt= 0.2   spt= 0.1   lpval= 1107.5    ub= 746.7    
+it= 90  ncol= 3003  ncstr= 101  mt= 0.3   spt= 0.1   lpval= 965.9     ub= 746.7    
+it= 120 ncol= 3903  ncstr= 101  mt= 0.3   spt= 0.1   lpval= 876.6     ub= 746.7    
+it= 150 ncol= 4803  ncstr= 101  mt= 0.6   spt= 0.1   lpval= 842.3     ub= 746.7    
+it= 180 ncol= 5703  ncstr= 101  mt= 0.5   spt= 0.1   lpval= 788.3     ub= 746.7    
+it= 210 ncol= 6578  ncstr= 101  mt= 0.4   spt= 0.1   lpval= 772.1     ub= 746.7    
+it= 217 ncol= 6687  ncstr= 101  mt= 0.1   spt= 0.0   lpval= 772.0     ub= 746.7    
+ ****** Pricing Level: HEAVY HEUR ****** 
+it= 30  ncol= 7581  ncstr= 101  mt= 1.0   spt= 3.3   lpval= 724.8     ub= 746.7    
+it= 60  ncol= 7735  ncstr= 101  mt= 0.5   spt= 2.1   lpval= 731.9     ub= 746.7    
+it= 71  ncol= 7845  ncstr= 101  mt= 0.1   spt= 0.8   lpval= 731.9     ub= 746.7    
+ ****** Pricing Level: EXACT ****** 
+[1;35m[WARNING] allocate more memory in function runLabeling at /home/claude/ext/routeopt_paper_snapshot/code/RouteOpt/packages/application/cvrp/src/pricing/include/run_labeling.hpp:120[0m
+CUTROOT_END done WALL 19.25

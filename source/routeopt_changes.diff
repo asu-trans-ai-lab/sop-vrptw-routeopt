@@ -1,0 +1,343 @@
+diff --git a/code/RouteOpt/packages/application/cvrp/src/main/include/cvrp_macro.hpp b/code/RouteOpt/packages/application/cvrp/src/main/include/cvrp_macro.hpp
+index 99f77abea..bc4343300 100644
+--- a/code/RouteOpt/packages/application/cvrp/src/main/include/cvrp_macro.hpp
++++ b/code/RouteOpt/packages/application/cvrp/src/main/include/cvrp_macro.hpp
+@@ -11,7 +11,7 @@
+ #include "route_opt_macro.hpp"
+ 
+ namespace RouteOpt::Application::CVRP {
+-    constexpr double TIME_LIMIT{std::numeric_limits<float>::max()};
++    constexpr double TIME_LIMIT{3600};
+ 
+     enum class APPLICATION_TYPE {
+         CVRP,
+@@ -32,9 +32,9 @@ namespace RouteOpt::Application::CVRP {
+         ML_USE_MODEL
+     };
+ 
+-    constexpr APPLICATION_TYPE app_type{APPLICATION_TYPE::CVRP};
++    constexpr APPLICATION_TYPE app_type{APPLICATION_TYPE::VRPTW};
+     constexpr VRPTW_TYPE vrptw_type{VRPTW_TYPE::SINGLE_RESOURCE};
+-    constexpr ML_TYPE ml_type{ML_TYPE::ML_USE_MODEL};
++    constexpr ML_TYPE ml_type{ML_TYPE::ML_NO_USE};
+ 
+     constexpr bool IF_WRITE_NODE_OUT{false};
+ 
+@@ -88,7 +88,7 @@ namespace RouteOpt::Application::CVRP {
+                                                       ? 1
+                                                       : 2;
+ 
+-    constexpr int NODE_MEMORY_ROUTE_LENGTH{20};
++    constexpr int NODE_MEMORY_ROUTE_LENGTH{30};
+ 
+     enum class NUM_TESTING {
+         PHASE0 = 30,
+diff --git a/code/RouteOpt/packages/application/cvrp/src/main/src/call_cutting.cpp b/code/RouteOpt/packages/application/cvrp/src/main/src/call_cutting.cpp
+index 3c66ec285..cda33e405 100644
+--- a/code/RouteOpt/packages/application/cvrp/src/main/src/call_cutting.cpp
++++ b/code/RouteOpt/packages/application/cvrp/src/main/src/call_cutting.cpp
+@@ -5,6 +5,9 @@
+  * License: GPL-3.0
+  */
+ 
++#include <cstdlib>
++#include <fstream>
++#include <iomanip>
+ #include <numeric>
+ #include "cvrp.hpp"
+ #include "vrptw.hpp"
+@@ -427,6 +430,38 @@ namespace RouteOpt::Application::CVRP {
+ 
+         if (node->getIfTerminate()) goto QUIT;
+ 
++        // Added for the no-cut baseline of the second-order pricing study; default behaviour is unchanged.
++        // ROUTEOPT_NO_CUTS set: add no capacity cut and no rank-1 cut at any node. RouteOpt then never enumerates
++        // (call_pricing.cpp calls enumeration only when cuts exist), so it runs as plain branch-and-price.
++        // ROUTEOPT_ROOT_DUMP set as well: write the root LP (value, row duals, columns) to that file.
++        if (std::getenv("ROUTEOPT_NO_CUTS")) {
++            const char *root_dump = std::getenv("ROUTEOPT_ROOT_DUMP");
++            if (root_dump && node->getIfRootNode()) {
++                SAFE_SOLVER(node->refSolver().reoptimize())
++                double lp_root;
++                int nr_root;
++                SAFE_SOLVER(node->refSolver().getObjVal(&lp_root))
++                SAFE_SOLVER(node->refSolver().getNumRow(&nr_root))
++                const int nc_root = static_cast<int>(cols.size());
++                std::vector<double> dual_root(nr_root), rc_root(nc_root), obj_root(nc_root);
++                SAFE_SOLVER(node->refSolver().getDual(0, nr_root, dual_root.data()))
++                SAFE_SOLVER(node->refSolver().getRC(0, nc_root, rc_root.data()))
++                SAFE_SOLVER(node->refSolver().getObj(0, nc_root, obj_root.data()))
++                std::ofstream out(root_dump);
++                out << std::setprecision(12) << "ub " << ub << " lp " << lp_root << " rows " << nr_root << " cols "
++                    << nc_root << " dim " << dim << "\n";
++                out << "dual";
++                for (double y: dual_root) out << " " << y;
++                out << "\n";
++                for (int j = 0; j < nc_root; ++j) {
++                    out << "col " << j << " " << obj_root[j] << " " << rc_root[j] << " :";
++                    for (int c: cols[j].col_seq) out << " " << c;
++                    out << "\n";
++                }
++            }
++            goto QUIT;
++        }
++
+         old_val = node->getValue();
+ 
+         x.resize(cols.size());
+@@ -457,6 +492,8 @@ namespace RouteOpt::Application::CVRP {
+             rollback_brcs = node->getBrCs();
+         }
+ 
++        // Ablation switch for the second-order pricing study (default unchanged): ROUTEOPT_NO_RCC skips capacity cuts.
++        if (!std::getenv("ROUTEOPT_NO_RCC"))
+         CuttingDetail::callRCC(
+             dim,
+             cap,
+@@ -475,7 +512,9 @@ namespace RouteOpt::Application::CVRP {
+         if (!CuttingDetail::if_pure_rcc_tail) goto PRICING;
+ 
+ 
+-    RANK1: {
++    RANK1:
++        // Ablation switch (default unchanged): ROUTEOPT_NO_R1C skips rank-1 cuts.
++        if (!std::getenv("ROUTEOPT_NO_R1C")) {
+             CuttingDetail::callRank1(
+                 limited_memory_type,
+                 pricing_hard_level,
+diff --git a/code/RouteOpt/packages/application/cvrp/src/main/src/call_pricing.cpp b/code/RouteOpt/packages/application/cvrp/src/main/src/call_pricing.cpp
+index 573e7e0ae..4d43dab92 100644
+--- a/code/RouteOpt/packages/application/cvrp/src/main/src/call_pricing.cpp
++++ b/code/RouteOpt/packages/application/cvrp/src/main/src/call_pricing.cpp
+@@ -6,6 +6,9 @@
+  */
+ 
+ #include "cvrp.hpp"
++#include <cstdlib>
++#include <fstream>
++#include <iomanip>
+ #include "cvrp_macro.hpp"
+ 
+ namespace RouteOpt::Application::CVRP {
+@@ -79,7 +82,63 @@ namespace RouteOpt::Application::CVRP {
+ 
+ 
+         if (node->getIfTerminate() || !pricing_controller.getIfCompleteCG()) return;
++        // Added for the second-order pricing study (default unchanged). ROUTEOPT_CUT_DUMP=<file>: at the root, each
++        // time column generation completes with cuts in the LP, write that LP to the file (overwritten each time, so
++        // the last write is the LP that arc elimination and enumeration start from): its value, every row dual, the
++        // definition and row of every capacity cut and rank-1 cut, and the columns with their reduced costs.
++        // Rows: customer i is row i-1, the vehicle row (>= min vehicles) is row dim-1, cuts carry their own row.
++        if (node->getIfRootNode() && !node->getIfInEnumState()) {
++            if (const char *cut_dump = std::getenv("ROUTEOPT_CUT_DUMP")) {
++                SAFE_SOLVER(node->refSolver().reoptimize())
++                double lp_val;
++                int nr;
++                SAFE_SOLVER(node->refSolver().getObjVal(&lp_val))
++                SAFE_SOLVER(node->refSolver().getNumRow(&nr))
++                auto &cols_d = node->getCols();
++                const int nc = static_cast<int>(cols_d.size());
++                std::vector<double> dual_d(nr), rc_d(nc), obj_d(nc);
++                SAFE_SOLVER(node->refSolver().getDual(0, nr, dual_d.data()))
++                SAFE_SOLVER(node->refSolver().getRC(0, nc, rc_d.data()))
++                SAFE_SOLVER(node->refSolver().getObj(0, nc, obj_d.data()))
++                std::ofstream out(cut_dump);
++                out << std::setprecision(12) << "ub " << ub << " lp " << lp_val << " rows " << nr << " cols " << nc
++                    << " dim " << dim << " rccs " << node->getRCCs().size() << " r1cs " << node->getR1Cs().size()
++                    << "\n";
++                out << "dual";
++                for (double y: dual_d) out << " " << y;
++                out << "\n";
++                for (auto &rcc: node->getRCCs()) {
++                    out << "rcc " << rcc.idx_rcc << " " << rcc.form_rcc << " " << rcc.rhs << " S "
++                        << rcc.info_rcc_customer.size();
++                    for (int c: rcc.info_rcc_customer) out << " " << c;
++                    out << " O " << rcc.info_rcc_outside_customer.size();
++                    for (int c: rcc.info_rcc_outside_customer) out << " " << c;
++                    out << "\n";
++                }
++                for (auto &r1c: node->getR1Cs()) {
++                    std::vector<int> multi;
++                    int denominator, plan_rhs;
++                    const int size = static_cast<int>(r1c.info_r1c.first.size());
++                    rank1_cuts_data_shared.getPlanInfo(multi, denominator, plan_rhs, size, r1c.info_r1c.second);
++                    out << "r1c " << r1c.idx_r1c << " " << r1c.rhs << " " << denominator << " C " << size;
++                    for (int c: r1c.info_r1c.first) out << " " << c;
++                    out << " M " << multi.size();
++                    for (int m: multi) out << " " << m;
++                    out << " A " << r1c.arc_mem.size();
++                    for (auto &a: r1c.arc_mem) out << " " << a.first << " " << a.second;
++                    out << "\n";
++                }
++                for (int j = 0; j < nc; ++j) {
++                    out << "col " << j << " " << obj_d[j] << " " << rc_d[j] << " :";
++                    for (int c: cols_d[j].col_seq) out << " " << c;
++                    out << "\n";
++                }
++            }
++        }
+         if (!node->getIfRootNode() && (ml_type == ML_TYPE::ML_GET_DATA_1 || ml_type == ML_TYPE::ML_GET_DATA_2)) return;
++        // Ablation switches for the second-order pricing study (default unchanged):
++        // ROUTEOPT_NO_ARCELIM skips arc elimination by reduced cost; ROUTEOPT_NO_ENUM skips route enumeration.
++        if (!std::getenv("ROUTEOPT_NO_ARCELIM"))
+         pricing_controller.eliminateArcs<!IF_SYMMETRY_PROHIBIT>(node->getRCCs(), node->getR1Cs(),
+                                                                 node->getBrCs(), optimal_dual_vector, ub,
+                                                                 node->calculateOptimalGap(ub),
+@@ -90,6 +149,6 @@ namespace RouteOpt::Application::CVRP {
+                                                                 node->refNumBackwardJumpArcs());
+ 
+         if constexpr (ml_type == ML_TYPE::ML_GET_DATA_1 || ml_type == ML_TYPE::ML_GET_DATA_2) return;
+-        if (!node->getRCCs().empty() || !node->getR1Cs().empty()) callEnumeration(node);
++        if ((!node->getRCCs().empty() || !node->getR1Cs().empty()) && !std::getenv("ROUTEOPT_NO_ENUM")) callEnumeration(node);
+     };
+ }
+diff --git a/code/RouteOpt/packages/application/cvrp/src/main/src/solve_mip.cpp b/code/RouteOpt/packages/application/cvrp/src/main/src/solve_mip.cpp
+index 5b1f4ec97..e1ae3f7e6 100644
+--- a/code/RouteOpt/packages/application/cvrp/src/main/src/solve_mip.cpp
++++ b/code/RouteOpt/packages/application/cvrp/src/main/src/solve_mip.cpp
+@@ -7,6 +7,9 @@
+ 
+ #include "cvrp.hpp"
+ #include "node.hpp"
++#include <cstdlib>
++#include <fstream>
++#include <iomanip>
+ 
+ 
+ namespace RouteOpt::Application::CVRP {
+@@ -50,6 +53,28 @@ namespace RouteOpt::Application::CVRP {
+         std::cout << "mip: row= " << num_row << " col= " << num_col << " density= "
+                 << static_cast<double>(nz) / num_row / num_col * 100 << "%" << std::endl;
+ 
++        // Added for the second-order pricing study: export the list RouteOpt hands to its MIP (no change to the algorithm).
++        // Set ROUTEOPT_DUMP to a file path to get: ub, the LP value over these columns (with all cuts), and per column
++        // its cost, its reduced cost at that LP's duals, and its customer sequence.
++        if (const char *dump_path = std::getenv("ROUTEOPT_DUMP")) {
++            SAFE_SOLVER(node->refSolver().reoptimize(SOLVER_DUAL_SIMPLEX))
++            double lp_dump;
++            SAFE_SOLVER(node->refSolver().getObjVal(&lp_dump))
++            std::vector<double> rc_dump(num_col), obj_dump(num_col);
++            SAFE_SOLVER(node->refSolver().getRC(0, num_col, rc_dump.data()))
++            SAFE_SOLVER(node->refSolver().getObj(0, num_col, obj_dump.data()))
++            std::ofstream out(dump_path);
++            out << std::setprecision(12) << "ub " << ub << " lp " << lp_dump << " rows " << num_row << " cols " << num_col
++                << " dim " << dim << "\n";
++            const auto &cols_dump = node->getCols();
++            for (int j = 0; j < num_col; ++j) {
++                out << "col " << j << " " << obj_dump[j] << " " << rc_dump[j] << " :";
++                if (j < static_cast<int>(cols_dump.size()))
++                    for (int c: cols_dump[j].col_seq) out << " " << c;
++                out << "\n";
++            }
++        }
++
+         node->solveMIP(ub);
+ 
+ 
+diff --git a/code/RouteOpt/packages/application/cvrp/src/pricing/include/pricing_macro.hpp b/code/RouteOpt/packages/application/cvrp/src/pricing/include/pricing_macro.hpp
+index 545332c10..d1b5b42bb 100644
+--- a/code/RouteOpt/packages/application/cvrp/src/pricing/include/pricing_macro.hpp
++++ b/code/RouteOpt/packages/application/cvrp/src/pricing/include/pricing_macro.hpp
+@@ -26,7 +26,7 @@ namespace RouteOpt::Application::CVRP {
+     constexpr double HardTimeThresholdInArcEliminationMidConcatenate = 5;
+     constexpr double ArcEliminationTimeIncreased = 20;
+     constexpr double HardTimeThresholdInAllEnumeration = 50;
+-    constexpr int LABEL_ASSIGN = 8000000;
++    constexpr int LABEL_ASSIGN = 800000; // was 8000000; lowered for a 7 GB machine, the value RouteOpt 2.0 README gives for memory problems
+ #endif
+ 
+ 
+@@ -70,13 +70,13 @@ namespace RouteOpt::Application::CVRP {
+     constexpr int MaxNumColsInNGAug = 200;
+ 
+     // stabilization
+-    constexpr bool IF_USE_STAB{false};
++    constexpr bool IF_USE_STAB{true};
+     constexpr int MIN_STAB_DELTA = 1;
+     constexpr double MIN_STAB_GAMMA = 1e-4;
+     constexpr int STAB_ARTI_COLUMN_IDX = -2;
+     constexpr double STAB_DELTA_DECAY_FACTOR = 2.;
+     constexpr double STAB_GAMMA_DECAY_FACTOR = 10.;
+-    constexpr double INITIAL_STAB_GAMMA{0.9};
++    constexpr double INITIAL_STAB_GAMMA{0.1};
+     constexpr double INITIAL_STAB_KAPA{1};
+     constexpr double VERY_INITIAL_STAB_KAPA{10.};
+     constexpr int POSITIVE_ARTI_COLUMN_COL_SEQ = 1;
+diff --git a/code/RouteOpt/packages/common/solver_interface/include/solver.hpp b/code/RouteOpt/packages/common/solver_interface/include/solver.hpp
+index 3e22fa62e..30555a520 100644
+--- a/code/RouteOpt/packages/common/solver_interface/include/solver.hpp
++++ b/code/RouteOpt/packages/common/solver_interface/include/solver.hpp
+@@ -23,6 +23,8 @@
+ #include "solver_cplex.hpp"
+ #elif SOLVER_TYPE == 2
+ #include "solver_mindopt.hpp"
++#elif SOLVER_TYPE == 3
++#include "solver_highs.hpp"
+ #endif
+ 
+ namespace RouteOpt {
+@@ -35,7 +37,7 @@ namespace RouteOpt {
+      */
+     class Solver {
+     public:
+-#if SOLVER_TYPE == 0
++#if SOLVER_TYPE == 0 || SOLVER_TYPE == 3
+         SOLVERmodel *model; ///< Pointer to the solver model (Gurobi model).
+         SOLVERenv *env; ///< Pointer to the solver environment.
+ #elif SOLVER_TYPE == 1
+@@ -656,7 +658,7 @@ namespace RouteOpt {
+          */
+         int readModel(const char *filename);
+ 
+-#if SOLVER_TYPE == 0
++#if SOLVER_TYPE == 0 || SOLVER_TYPE == 3
+         /**
+          * @brief Create a copy of the current solver model.
+          * @return Pointer to the copied solver model.
+diff --git a/code/RouteOpt/packages/common/solver_interface/include/solver_macro.hpp b/code/RouteOpt/packages/common/solver_interface/include/solver_macro.hpp
+index 42b30d4e7..e54ac7d20 100644
+--- a/code/RouteOpt/packages/common/solver_interface/include/solver_macro.hpp
++++ b/code/RouteOpt/packages/common/solver_interface/include/solver_macro.hpp
+@@ -19,7 +19,9 @@
+ #include <cstdlib>
+ 
+ namespace RouteOpt {
+-#define SOLVER_TYPE 0
++#ifndef SOLVER_TYPE
++#define SOLVER_TYPE 3  // 0 Gurobi, 1 CPLEX, 2 MindOpt, 3 HiGHS (added)
++#endif
+ 
+ #define SAFE_SOLVER(call) {                                      \
+ int solver_err = (call);                                         \
+diff --git a/code/RouteOpt/packages/external/CMakeLists.txt b/code/RouteOpt/packages/external/CMakeLists.txt
+index d57ad6ea4..0b3a08cda 100644
+--- a/code/RouteOpt/packages/external/CMakeLists.txt
++++ b/code/RouteOpt/packages/external/CMakeLists.txt
+@@ -8,6 +8,8 @@ option(ENABLE_CVRPSEP "Enable CVRPSEP" ON)
+ option(ENABLE_EIGEN "Enable Eigen" ON)
+ option(ENABLE_GUROBI "Enable Gurobi" ON)
+ option(ENABLE_XGB "Enable XGBoost" ON)
++option(ENABLE_HIGHS "Enable HiGHS (adapter added for the second-order pricing study)" OFF)
++set(HIGHS_ROOT "" CACHE PATH "HiGHS install prefix")
+ 
+ if (ENABLE_BOOST)
+     find_package(BOOST REQUIRED)
+@@ -35,4 +37,16 @@ if (ENABLE_XGB)
+     find_package(XGB REQUIRED)
+     set(XGB_INCLUDE_DIRS ${XGB_INCLUDE_DIRS} PARENT_SCOPE)
+     set(XGB_LIBRARIES ${XGB_LIBRARIES} PARENT_SCOPE)
+-endif ()
+\ No newline at end of file
++endif ()
++
++# HiGHS in place of Gurobi: hands its paths over in the Gurobi variables, which the application already uses
++if (ENABLE_HIGHS)
++    find_path(HIGHS_INCLUDE_DIR NAMES Highs.h PATHS "${HIGHS_ROOT}/include/highs" NO_DEFAULT_PATH)
++    find_library(HIGHS_LIBRARY NAMES highs PATHS "${HIGHS_ROOT}/lib" NO_DEFAULT_PATH)
++    if (NOT HIGHS_INCLUDE_DIR OR NOT HIGHS_LIBRARY)
++        message(FATAL_ERROR "HiGHS not found under ${HIGHS_ROOT}")
++    endif ()
++    message(STATUS "HiGHS: ${HIGHS_LIBRARY}")
++    set(GUROBI_INCLUDE_DIRS ${HIGHS_INCLUDE_DIR} PARENT_SCOPE)
++    set(GUROBI_LIBRARIES ${HIGHS_LIBRARY} PARENT_SCOPE)
++endif ()

@@ -1,0 +1,37 @@
+application type: VRPTW
+instance name= C208
+VRPTW MODE= CAP_MAIN_RESOURCE
+#########################################################################################
+tree size= 0 lb= 0 ub= 585.8
+#########################################################################################
+idx= 0 value= 0 enu= 0
+-----------------------------------------------------------------------------------------
+ ****** Pricing Level: LIGHT HEUR ****** 
+it= 30  ncol= 1203  ncstr= 101  mt= 0.1   spt= 0.1   lpval= 1115.2    ub= 585.8    
+it= 60  ncol= 2103  ncstr= 101  mt= 0.2   spt= 0.1   lpval= 854.2     ub= 585.8    
+it= 90  ncol= 3003  ncstr= 101  mt= 0.3   spt= 0.1   lpval= 765.1     ub= 585.8    
+it= 120 ncol= 3903  ncstr= 101  mt= 0.3   spt= 0.1   lpval= 668.1     ub= 585.8    
+it= 150 ncol= 4781  ncstr= 101  mt= 0.2   spt= 0.1   lpval= 652.1     ub= 585.8    
+it= 168 ncol= 5230  ncstr= 101  mt= 0.1   spt= 0.1   lpval= 637.9     ub= 585.8    
+ ****** Pricing Level: HEAVY HEUR ****** 
+it= 30  ncol= 6083  ncstr= 101  mt= 0.4   spt= 0.4   lpval= 591.2     ub= 585.8    
+it= 60  ncol= 6536  ncstr= 101  mt= 0.5   spt= 0.4   lpval= 590.2     ub= 585.8    
+it= 90  ncol= 7412  ncstr= 101  mt= 0.4   spt= 0.4   lpval= 590.2     ub= 585.8    
+it= 101 ncol= 7478  ncstr= 101  mt= 0.1   spt= 0.1   lpval= 590.2     ub= 585.8    
+ ****** Pricing Level: EXACT ****** 
+it= 30  ncol= 16251 ncstr= 101  mt= 2.5   spt= 2.3   lpval= 586.4     ub= 585.8    
+it= 42  ncol= 7483  ncstr= 101  mt= 0.2   spt= 0.6   lpval= 585.8     ub= 585.8    
+-----------------------------------------------------------------------------------------
+elapsed time= 10.43 s.
+-----------------------------------------------------------------------------------------
+[1;36m[REMIND] arc memory is used due to long route length in function callCutting at /home/claude/ext/routeopt_paper_snapshot/code/RouteOpt/packages/application/cvrp/src/main/src/call_cutting.cpp:402[0m
+#########################################################################################
+[32m<Instance: C208>
+<Solution>
+<UB= 585.8>
+<LB= 585.8>
+<Elapsed Time= 10.4>
+<Nodes Explored= 1>
+<Global Gap= 0%>[0m
+#########################################################################################
+CUTROOT_END done WALL 11.13

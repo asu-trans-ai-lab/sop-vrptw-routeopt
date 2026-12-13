@@ -1,0 +1,7 @@
+file /tmp/list100_RC105.txt
+ub 1513.700000 lp_with_cuts 1471.925000 gap 41.775000 customers 100
+routes_read 900693 routes_rc_within_gap 900693 skipped_artificial 0 skipped_nonelementary 0
+dp_nodes 126480384 covers_within_gap 0 seconds 600.042442 complete 0 memo 1
+prune 1 memo_cost 0 memo_entries 20000000 memo_full 1 cut_cap 0 cut_count 0 cut_dead 116547754 cut_lb 0
+best none
+dp_wall 608.465

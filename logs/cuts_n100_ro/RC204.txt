@@ -1,0 +1,26 @@
+application type: VRPTW
+instance name= RC204
+VRPTW MODE= CAP_MAIN_RESOURCE
+#########################################################################################
+tree size= 0 lb= 0 ub= 783.5
+#########################################################################################
+idx= 0 value= 0 enu= 0
+-----------------------------------------------------------------------------------------
+ ****** Pricing Level: LIGHT HEUR ****** 
+it= 30  ncol= 1203  ncstr= 101  mt= 0.0   spt= 0.1   lpval= 1827.6    ub= 783.5    
+it= 60  ncol= 2103  ncstr= 101  mt= 0.2   spt= 0.2   lpval= 1303.0    ub= 783.5    
+it= 90  ncol= 3003  ncstr= 101  mt= 0.3   spt= 0.2   lpval= 1066.4    ub= 783.5    
+it= 120 ncol= 3903  ncstr= 101  mt= 0.4   spt= 0.2   lpval= 965.7     ub= 783.5    
+it= 150 ncol= 4803  ncstr= 101  mt= 0.5   spt= 0.2   lpval= 884.5     ub= 783.5    
+it= 180 ncol= 5703  ncstr= 101  mt= 0.5   spt= 0.1   lpval= 843.0     ub= 783.5    
+it= 210 ncol= 6602  ncstr= 101  mt= 0.4   spt= 0.1   lpval= 826.4     ub= 783.5    
+it= 217 ncol= 6739  ncstr= 101  mt= 0.1   spt= 0.0   lpval= 826.0     ub= 783.5    
+ ****** Pricing Level: HEAVY HEUR ****** 
+it= 30  ncol= 7639  ncstr= 101  mt= 1.1   spt= 5.7   lpval= 781.1     ub= 783.5    
+it= 60  ncol= 8407  ncstr= 101  mt= 0.6   spt= 4.4   lpval= 776.2     ub= 783.5    
+it= 90  ncol= 8717  ncstr= 101  mt= 0.4   spt= 4.9   lpval= 776.3     ub= 783.5    
+it= 91  ncol= 8717  ncstr= 101  mt= 0.0   spt= 0.2   lpval= 776.3     ub= 783.5    
+ ****** Pricing Level: EXACT ****** 
+[1;35m[WARNING] allocate more memory in function runLabeling at /home/claude/ext/routeopt_paper_snapshot/code/RouteOpt/packages/application/cvrp/src/pricing/include/run_labeling.hpp:120[0m
+[1;35m[WARNING] allocate more memory in function runLabeling at /home/claude/ext/routeopt_paper_snapshot/code/RouteOpt/packages/application/cvrp/src/pricing/include/run_labeling.hpp:120[0m
+CUTROOT_END time_limit WALL 900.75

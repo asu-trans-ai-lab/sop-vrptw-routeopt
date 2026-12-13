@@ -1,0 +1,16 @@
+file /tmp/list_50_R105.txt
+ub 899.300000 lp_with_cuts 892.120000 gap 7.180000 customers 50
+routes_read 565 routes_rc_within_gap 565 skipped_artificial 0 skipped_nonelementary 0
+dp_nodes 615 covers_within_gap 1 seconds 0.000525 complete 1 memo 1
+prune 1 memo_cost 0 memo_entries 583 memo_full 0 cut_cap 0 cut_count 0 cut_dead 442 cut_lb 0
+best_true_cost 899.300000 vehicles 9
+  route col 55 cost 70.2000 rc 0.000000 : 28 12 29 3 50 1
+  route col 76 cost 136.1000 rc 0.000000 : 33 30 9 34 35 24
+  route col 101 cost 43.1000 rc 0.000000 : 21 40 26
+  route col 82 cost 117.4000 rc 0.000000 : 39 23 41 22 4 25
+  route col 28 cost 113.5000 rc 0.000000 : 2 15 38 43 37 13
+  route col 83 cost 75.3000 rc 0.000000 : 42 14 44 16 6
+  route col 563 cost 115.1000 rc 7.180000 : 5 45 18 8 46 17
+  route col 51 cost 97.0000 rc 0.000000 : 27 31 7 19 49 48
+  route col 97 cost 131.6000 rc 0.000000 : 47 36 11 10 20 32
+dp_wall 0.007

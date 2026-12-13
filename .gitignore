@@ -1,0 +1,11 @@
+# produced on your machine
+out/
+ours/bin/
+xgb/
+# RouteOpt builds go here (see ro/README.md); not part of the repository
+ro/bin_basic/
+ro/bin_cutdump/
+ro/bin_full/
+ro/lib/
+ro/model/
+explainer/sort_order

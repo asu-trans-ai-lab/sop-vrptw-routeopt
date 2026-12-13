@@ -1,0 +1,88 @@
+application type: VRPTW
+instance name= RC208
+VRPTW MODE= CAP_MAIN_RESOURCE
+#########################################################################################
+tree size= 0 lb= 0 ub= 776.1
+#########################################################################################
+idx= 0 value= 0 enu= 0
+-----------------------------------------------------------------------------------------
+ ****** Pricing Level: LIGHT HEUR ****** 
+it= 30  ncol= 1203  ncstr= 101  mt= 0.1   spt= 0.1   lpval= 1581.3    ub= 776.1    
+it= 60  ncol= 2103  ncstr= 101  mt= 0.2   spt= 0.1   lpval= 1247.4    ub= 776.1    
+it= 90  ncol= 3003  ncstr= 101  mt= 0.3   spt= 0.1   lpval= 1029.7    ub= 776.1    
+it= 120 ncol= 3903  ncstr= 101  mt= 0.5   spt= 0.1   lpval= 949.2     ub= 776.1    
+it= 150 ncol= 4803  ncstr= 101  mt= 0.4   spt= 0.1   lpval= 866.4     ub= 776.1    
+it= 180 ncol= 5687  ncstr= 101  mt= 0.4   spt= 0.1   lpval= 828.4     ub= 776.1    
+it= 208 ncol= 6340  ncstr= 101  mt= 0.3   spt= 0.1   lpval= 813.7     ub= 776.1    
+ ****** Pricing Level: HEAVY HEUR ****** 
+it= 30  ncol= 7227  ncstr= 101  mt= 0.7   spt= 3.1   lpval= 767.1     ub= 776.1    
+it= 60  ncol= 7441  ncstr= 101  mt= 0.3   spt= 2.7   lpval= 767.6     ub= 776.1    
+it= 67  ncol= 7528  ncstr= 101  mt= 0.0   spt= 0.6   lpval= 767.6     ub= 776.1    
+ ****** Pricing Level: EXACT ****** 
+[1;35m[WARNING] allocate more memory in function runLabeling at /home/claude/ext/routeopt_paper_snapshot/code/RouteOpt/packages/application/cvrp/src/pricing/include/run_labeling.hpp:120[0m
+[1;35m[WARNING] allocate more memory in function runLabeling at /home/claude/ext/routeopt_paper_snapshot/code/RouteOpt/packages/application/cvrp/src/pricing/include/run_labeling.hpp:120[0m
+it= 21  ncol= 9320  ncstr= 101  mt= 1.0   spt= 353.4 lpval= 759.5     ub= 776.1    
+-----------------------------------------------------------------------------------------
+elapsed time= 365.21 s.
+-----------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------
+ ****** Run Arc Elimination ****** 
+arc elimination time= 9.68 s.
+previous= 22.028% maximum= 22.028%
+previous= 22.1406% maximum= 22.1406%
+eliminate bucket arcs time= 14.85 s.
+obtain jump arcs time= 0.00 s.
+-----------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------
+elapsed time= 389.78 s.
+-----------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------
+DSSR: 0
+-----------------------------------------------------------------------------------------
+ ****** Pricing Level: LIGHT HEUR ****** 
+it= 25  ncol= 6945  ncstr= 101  mt= 2.3   spt= 0.1   lpval= 750.6     ub= 776.1    
+ ****** Pricing Level: HEAVY HEUR ****** 
+it= 30  ncol= 7794  ncstr= 101  mt= 1.0   spt= 3.3   lpval= 719.7     ub= 776.1    
+it= 60  ncol= 8082  ncstr= 101  mt= 0.5   spt= 2.5   lpval= 724.3     ub= 776.1    
+it= 62  ncol= 8084  ncstr= 101  mt= 0.0   spt= 0.2   lpval= 724.3     ub= 776.1    
+ ****** Pricing Level: EXACT ****** 
+it= 11  ncol= 6923  ncstr= 101  mt= 0.8   spt= 14.5  lpval= 722.0     ub= 776.1    
+-----------------------------------------------------------------------------------------
+elapsed time= 416.21 s.
+-----------------------------------------------------------------------------------------
+delete ng-infeasible routes lp val= 1e+06
+-----------------------------------------------------------------------------------------
+DSSR: 1
+-----------------------------------------------------------------------------------------
+ ****** Pricing Level: LIGHT HEUR ****** 
+it= 30  ncol= 2667  ncstr= 101  mt= 0.3   spt= 0.1   lpval= 777.4     ub= 776.1    
+it= 55  ncol= 3260  ncstr= 101  mt= 0.1   spt= 0.0   lpval= 775.7     ub= 776.1    
+ ****** Pricing Level: HEAVY HEUR ****** 
+it= 30  ncol= 3869  ncstr= 101  mt= 0.4   spt= 1.5   lpval= 764.6     ub= 776.1    
+it= 49  ncol= 3896  ncstr= 101  mt= 0.1   spt= 0.9   lpval= 763.6     ub= 776.1    
+ ****** Pricing Level: EXACT ****** 
+it= 16  ncol= 7570  ncstr= 101  mt= 0.5   spt= 284.2 lpval= 760.8     ub= 776.1    
+-----------------------------------------------------------------------------------------
+elapsed time= 704.57 s.
+-----------------------------------------------------------------------------------------
+NG Augmentation: 0
+delete ng-infeasible routes lp val= 764.853
+-----------------------------------------------------------------------------------------
+ ****** Pricing Level: LIGHT HEUR ****** 
+it= 2   ncol= 3659  ncstr= 101  mt= 0.2   spt= 0.0   lpval= 725.1     ub= 776.1    
+ ****** Pricing Level: HEAVY HEUR ****** 
+it= 13  ncol= 3863  ncstr= 101  mt= 0.3   spt= 0.6   lpval= 763.9     ub= 776.1    
+ ****** Pricing Level: EXACT ****** 
+it= 11  ncol= 6582  ncstr= 101  mt= 0.3   spt= 149.8 lpval= 762.9     ub= 776.1    
+-----------------------------------------------------------------------------------------
+elapsed time= 856.01 s.
+-----------------------------------------------------------------------------------------
+NG Augmentation: 1
+delete ng-infeasible routes lp val= 763.262
+-----------------------------------------------------------------------------------------
+ ****** Pricing Level: LIGHT HEUR ****** 
+it= 2   ncol= 6510  ncstr= 101  mt= 0.6   spt= 0.0   lpval= 723.7     ub= 776.1    
+ ****** Pricing Level: HEAVY HEUR ****** 
+it= 6   ncol= 6583  ncstr= 101  mt= 0.4   spt= 0.3   lpval= 763.2     ub= 776.1    
+ ****** Pricing Level: EXACT ****** 
+CUTROOT_END time_limit WALL 900.99

@@ -1,0 +1,1 @@
+{"ng": 12, "ng_ok": true, "ng_labels": 113954, "ng_sec": 2.2435, "bidir": false, "fwd_labels": 0, "bwd_labels": 0, "arc_elim": false, "arcs_before": 10100, "arcs_removed": 0, "passes": 0, "arc_sec": 0.0000, "labels": 40001536, "routes": 9478552, "complete": false, "list_sec": 148.9752, "peak_mb": 6492}

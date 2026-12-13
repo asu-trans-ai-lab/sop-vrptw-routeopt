@@ -1,0 +1,36 @@
+application type: VRPTW
+instance name= C207
+VRPTW MODE= CAP_MAIN_RESOURCE
+#########################################################################################
+tree size= 0 lb= 0 ub= 585.8
+#########################################################################################
+idx= 0 value= 0 enu= 0
+-----------------------------------------------------------------------------------------
+ ****** Pricing Level: LIGHT HEUR ****** 
+it= 30  ncol= 1203  ncstr= 101  mt= 0.1   spt= 0.1   lpval= 1087.3    ub= 585.8    
+it= 60  ncol= 2103  ncstr= 101  mt= 0.2   spt= 0.1   lpval= 832.9     ub= 585.8    
+it= 90  ncol= 3003  ncstr= 101  mt= 0.3   spt= 0.1   lpval= 703.6     ub= 585.8    
+it= 120 ncol= 3903  ncstr= 101  mt= 0.2   spt= 0.1   lpval= 653.8     ub= 585.8    
+it= 150 ncol= 4734  ncstr= 101  mt= 0.2   spt= 0.1   lpval= 642.3     ub= 585.8    
+it= 155 ncol= 4804  ncstr= 101  mt= 0.0   spt= 0.0   lpval= 633.0     ub= 585.8    
+ ****** Pricing Level: HEAVY HEUR ****** 
+it= 30  ncol= 5704  ncstr= 101  mt= 0.4   spt= 0.5   lpval= 592.3     ub= 585.8    
+it= 60  ncol= 6146  ncstr= 101  mt= 0.4   spt= 0.5   lpval= 588.4     ub= 585.8    
+it= 86  ncol= 6848  ncstr= 101  mt= 0.3   spt= 0.3   lpval= 588.4     ub= 585.8    
+ ****** Pricing Level: EXACT ****** 
+it= 30  ncol= 31219 ncstr= 101  mt= 4.0   spt= 4.0   lpval= 588.4     ub= 585.8    
+it= 52  ncol= 14927 ncstr= 101  mt= 1.2   spt= 2.2   lpval= 585.8     ub= 585.8    
+-----------------------------------------------------------------------------------------
+elapsed time= 15.69 s.
+-----------------------------------------------------------------------------------------
+[1;36m[REMIND] arc memory is used due to long route length in function callCutting at /home/claude/ext/routeopt_paper_snapshot/code/RouteOpt/packages/application/cvrp/src/main/src/call_cutting.cpp:402[0m
+#########################################################################################
+[32m<Instance: C207>
+<Solution>
+<UB= 585.8>
+<LB= 585.8>
+<Elapsed Time= 15.7>
+<Nodes Explored= 1>
+<Global Gap= 0%>[0m
+#########################################################################################
+CUTROOT_END done WALL 16.16

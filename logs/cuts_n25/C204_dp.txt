@@ -1,0 +1,6 @@
+file /tmp/cut25_C204.txt
+ub 213.100000 lp_with_cuts 212.800000 gap 0.300000 customers 25
+routes_read 1111974 routes_rc_within_gap 1111974 skipped_artificial 0 skipped_nonelementary 0
+dp_nodes 110592 covers_within_gap 0 seconds 624.521015 complete 0 memo 1
+prune 1 memo_cost 1 memo_entries 110591 memo_full 0 cut_cap 0 cut_count 0 cut_dead 110590 cut_lb 0
+best none
